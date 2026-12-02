@@ -5,6 +5,10 @@ on:
     - cron: '10 15 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: update-results-data
+  cancel-in-progress: false
+
 jobs:
   update-results-data:
     runs-on: ubuntu-latest
@@ -32,8 +36,20 @@ jobs:
 
           if git diff --quiet data/results.json; then
             echo "No results data changes."
-          else
-            git add data/results.json
-            git commit -m "chore: update results data"
-            git push
+            exit 0
           fi
+
+          git add data/results.json
+          git commit -m "chore: update results data"
+
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push; then
+              echo "Pushed updated data/results.json"
+              exit 0
+            fi
+            echo "git push failed on attempt ${attempt}; retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "Unable to push data/results.json after retries"
+          exit 1
