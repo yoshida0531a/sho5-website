@@ -1,0 +1,39 @@
+/* sho5.org 共通CSS（第一段階: results.html のみ移行済み）
+   基本色・フォント・ページタイトル・コンテナ・戻るリンク・カードの正本。
+   ページ固有のスタイルは各ページのインラインに残す。
+   フォントの割れ（Poppins / Noto Sans JP）は統一していない。 */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', Meiryo, sans-serif;
+  background: #fff;
+  color: #111;
+}
+.top-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  font-size: 22px;
+  color: #000;
+  text-decoration: none;
+  z-index: 100;
+}
+header {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 16px 0 8px;
+}
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 12px 40px;
+}
+.card, .info-card, .stats-card {
+  background: #f8f8f8;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #ececec;
+}
