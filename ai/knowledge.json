@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-08",
+  "items": [
+    {
+      "id": "tanihata-profile",
+      "title": "谷端将伍のプロフィール",
+      "text": "谷端将伍は、阪神タイガースに所属するプロ野球選手です。阪神タイガースからドラフト2位指名を受け、日本大学野球部出身で、侍ジャパン大学代表に選ばれました。",
+      "keywords": [
+        "谷端将伍",
+        "阪神タイガース",
+        "プロ野球選手",
+        "ドラフト2位",
+        "日本大学",
+        "侍ジャパン大学代表"
+      ],
+      "source_title": "Sho5 Fan Site - 谷端将伍応援サイト",
+      "source_url": "https://sho5.org/"
+    },
+    {
+      "id": "tanihata-career",
+      "title": "谷端将伍の経歴",
+      "text": "谷端将伍は日本大学野球部出身です。侍ジャパン大学代表として紹介されており、阪神タイガースからドラフト2位指名を受けました。",
+      "keywords": [
+        "経歴",
+        "日本大学野球部",
+        "日大",
+        "侍ジャパン大学代表",
+        "ドラフト2位",
+        "阪神タイガース"
+      ],
+      "source_title": "Sho5 Fan Site - 谷端将伍応援サイト",
+      "source_url": "https://sho5.org/"
+    },
+    {
+      "id": "site-overview",
+      "title": "Sho5 Fan Siteの概要",
+      "text": "Sho5 Fan Siteは、谷端将伍を応援するファンサイトです。トップページからX Post、Bluesky、Youtube、Radio、Sho5 Meter、Results、Photo Galleryなどのページへ移動できます。",
+      "keywords": [
+        "Sho5 Fan Site",
+        "ファンサイト",
+        "応援サイト",
+        "トップページ",
+        "サイト案内"
+      ],
+      "source_title": "Sho5 Fan Site - 谷端将伍応援サイト",
+      "source_url": "https://sho5.org/"
+    },
+    {
+      "id": "site-top-links",
+      "title": "トップページのリンク",
+      "text": "トップページには、LINE OfficialとScheduleへのリンクもあります。サイト内の主要ページとあわせて、トップページが案内の入口になっています。",
+      "keywords": [
+        "LINE Official",
+        "Schedule",
+        "スケジュール",
+        "トップページ",
+        "リンク"
+      ],
+      "source_title": "Sho5 Fan Site - 谷端将伍応援サイト",
+      "source_url": "https://sho5.org/"
+    },
+    {
+      "id": "x-updates-page",
+      "title": "X Updatesページ",
+      "text": "X Updatesでは、谷端将伍に関するXの投稿を紹介しています。ページ内の案内から、さらに過去の投稿を見ることができます。",
+      "keywords": [
+        "X",
+        "X Post",
+        "X Updates",
+        "投稿",
+        "過去の投稿"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "bluesky-updates-page",
+      "title": "Blueskyページ",
+      "text": "Blueskyページでは、谷端将伍に関するBlueskyの投稿を紹介しています。ページ内の案内から、さらに過去の投稿を見ることができます。",
+      "keywords": [
+        "Bluesky",
+        "投稿",
+        "過去の投稿",
+        "Bluesky Updates"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
+    },
+    {
+      "id": "youtube-updates-page",
+      "title": "YouTubeページ",
+      "text": "YouTube Updatesでは、谷端将伍に関するYouTube動画を紹介しています。過去の動画を見るための案内も掲載されています。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "過去の動画",
+        "YouTube Updates"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "radio-page",
+      "title": "Radioページ",
+      "text": "Radioでは、Sho5 Fan Site Radioのエピソードを聴くことができます。各エピソードには公開日、再生時間、概要が掲載されています。",
+      "keywords": [
+        "Radio",
+        "Sho5 Fan Site Radio",
+        "ポッドキャスト",
+        "エピソード",
+        "再生時間"
+      ],
+      "source_title": "Sho5 Fan Site Radio",
+      "source_url": "https://sho5.org/podcast/"
+    },
+    {
+      "id": "photo-gallery-page",
+      "title": "Photo Galleryページ",
+      "text": "Photo Galleryでは、谷端将伍の写真を日付別の一覧から見ることができます。一覧には日付と、試合や行事の名前が掲載されています。",
+      "keywords": [
+        "Photo Gallery",
+        "写真",
+        "写真集",
+        "日付別",
+        "ギャラリー"
+      ],
+      "source_title": "Sho5 Photo Gallery - 日付別写真一覧",
+      "source_url": "https://sho5.org/photo-dates.html"
+    },
+    {
+      "id": "sho5-meter-page",
+      "title": "Sho5 Meterページ",
+      "text": "Sho5 Meterは、谷端将伍への応援メーターです。何回でもタップでき、今月・今日・全期間のタップ数や月別クリック履歴を確認できます。今月のメーターは毎月1日にリセットされます。",
+      "keywords": [
+        "Sho5 Meter",
+        "応援メーター",
+        "タップ",
+        "月別クリック履歴",
+        "リセット"
+      ],
+      "source_title": "Sho5 Meter - 谷端将伍",
+      "source_url": "https://sho5.org/sho5-meter.html"
+    },
+    {
+      "id": "results-page-overview",
+      "title": "Resultsページの概要",
+      "text": "Resultsでは、谷端将伍のシーズン成績（ファーム）と最終更新日を確認できます。試合中の通知に関する案内も掲載されています。",
+      "keywords": [
+        "Results",
+        "成績",
+        "シーズン成績",
+        "ファーム",
+        "最終更新日"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "results-how-to-read",
+      "title": "Resultsの成績の見方",
+      "text": "Resultsのシーズン成績（ファーム）には、打率、安打数、打点、長打、四球、盗塁、出塁率、得点圏が表示されます。数値の時点は、ページ下部の最終更新日で確認してください。",
+      "keywords": [
+        "成績の見方",
+        "打率",
+        "安打数",
+        "打点",
+        "長打",
+        "四球",
+        "盗塁",
+        "出塁率",
+        "得点圏"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "latest-results-guidance",
+      "title": "最新成績の確認方法",
+      "text": "最新の成績を確認するときは、固定された知識の数値ではなく、Resultsページのシーズン成績（ファーム）と最終更新日を確認してください。",
+      "keywords": [
+        "最新成績",
+        "現在の成績",
+        "Results",
+        "シーズン成績",
+        "ファーム",
+        "最終更新日"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "live-result-notifications",
+      "title": "試合中の通知",
+      "text": "試合中の通知はDiscordで配信されています。Resultsページには、Discordの参加リンクと、インストールから通知をONにするまでの手順が掲載されています。",
+      "keywords": [
+        "Live result",
+        "試合中",
+        "通知",
+        "Discord",
+        "参加手順"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    }
+  ]
+}
