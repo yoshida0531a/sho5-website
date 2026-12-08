@@ -137,8 +137,27 @@ test('XとBlueskyはファン反応として区別される', () => {
   const knowledge = build();
   for (const item of knowledge.items.filter(item => item.id.includes('-reaction-'))) {
     assert.match(item.title, /ファン反応/);
-    assert.match(item.text, /確認済みの事実ではありません/);
+    assert.match(item.text, /出典種別: (X|Bluesky)投稿（ファン反応）/);
+    assert.match(item.text, /投稿者の主張であり、確認済みの事実ではありません/);
   }
+  for (const item of knowledge.items.filter(item => item.id.startsWith('dynamic-youtube-'))) {
+    assert.match(item.text, /出典種別: YouTube動画（投稿者の主張）/);
+    assert.match(item.text, /確認済みの事実として断定できません/);
+  }
+});
+
+test('直近試合は入力順によらず日付の新しい順に選ばれる', () => {
+  const shuffled = {
+    ...results,
+    recentGames: [results.recentGames[2], results.recentGames[7], results.recentGames[0],
+      results.recentGames[5], results.recentGames[1], results.recentGames[6],
+      results.recentGames[3], results.recentGames[4]],
+  };
+  const knowledge = build({ results: shuffled });
+  const games = knowledge.items.filter(item => item.id.startsWith('dynamic-recent-game-'));
+  assert.equal(games.length, 6);
+  assert.match(games[0].title, /12\/8/);
+  assert.match(games.at(-1).title, /12\/3/);
 });
 
 test('重複ID、出典URL、本文長、項目数を検証する', () => {
@@ -225,14 +244,52 @@ test('内容不変時はupdated_atだけの差分を出さない', async () => {
   assert.equal(await readFile(path.join(rootDir, 'ai/knowledge.json'), 'utf8'), firstText);
 });
 
-test('Podcast取得失敗時はその部分だけ省略する', async () => {
+test('Podcast取得失敗時は既存のPodcast知識を保持する', async () => {
   const rootDir = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-knowledge-'));
   await writeFixture(rootDir);
+  const existing = build();
+  await writeFile(path.join(rootDir, 'ai/knowledge.json'), `${JSON.stringify(existing, null, 2)}\n`);
+
   const result = await generateKnowledge({
     rootDir,
     fetchImpl: async () => { throw new Error('offline'); },
     now: new Date('2026-12-09T00:00:00.000Z'),
   });
-  assert.equal(result.knowledge.items.some(item => item.id.startsWith('dynamic-podcast-')), false);
+  const podcastIds = result.knowledge.items
+    .filter(item => item.id.startsWith('dynamic-podcast-'))
+    .map(item => item.id);
+  assert.deepEqual(
+    podcastIds,
+    existing.items.filter(item => item.id.startsWith('dynamic-podcast-')).map(item => item.id),
+  );
   assert.equal(result.knowledge.items.some(item => item.id === 'dynamic-season-results'), true);
+});
+
+test('Podcast取得失敗時、既存knowledge.jsonがなければ書き込まず失敗する', async () => {
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-knowledge-'));
+  await writeFixture(rootDir);
+  await assert.rejects(
+    generateKnowledge({
+      rootDir,
+      fetchImpl: async () => ({ ok: false, status: 503, json: async () => ({}) }),
+      now: new Date('2026-12-09T00:00:00.000Z'),
+    }),
+    /保持できる既存/,
+  );
+  await assert.rejects(readFile(path.join(rootDir, 'ai/knowledge.json'), 'utf8'), /ENOENT/);
+});
+
+test('Podcast取得失敗時、既存knowledge.jsonが壊れていれば上書きしない', async () => {
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-knowledge-'));
+  await writeFixture(rootDir);
+  await writeFile(path.join(rootDir, 'ai/knowledge.json'), '{broken');
+  await assert.rejects(
+    generateKnowledge({
+      rootDir,
+      fetchImpl: async () => { throw new Error('offline'); },
+      now: new Date('2026-12-09T00:00:00.000Z'),
+    }),
+    /JSONが壊れています/,
+  );
+  assert.equal(await readFile(path.join(rootDir, 'ai/knowledge.json'), 'utf8'), '{broken');
 });

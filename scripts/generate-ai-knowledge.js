@@ -133,6 +133,32 @@ function requireArray(value, label) {
   return value;
 }
 
+function recentGameTime(game, lastUpdated) {
+  if (!isRecord(game)) fail('直近試合データの形式が不正です');
+  const date = cleanText(game.date);
+  const opponent = cleanText(game.opponent);
+  if (!date || !opponent) fail('直近試合データに日付または対戦相手がありません');
+  const full = parseDate(date);
+  if (full) return full.getTime();
+  // Recent games use M/D without a year; anchor them to lastUpdated's year,
+  // rolling back a year for December games seen from a January update.
+  const match = /^(\d{1,2})\/(\d{1,2})$/.exec(date);
+  if (!match) fail(`直近試合データの日付を解釈できません: ${date}`);
+  const anchor = parseDate(lastUpdated);
+  let time = Date.UTC(anchor.getUTCFullYear(), Number(match[1]) - 1, Number(match[2]));
+  if (time > anchor.getTime()) {
+    time = Date.UTC(anchor.getUTCFullYear() - 1, Number(match[1]) - 1, Number(match[2]));
+  }
+  return time;
+}
+
+function sortRecentGames(games, lastUpdated) {
+  return games
+    .map((game, index) => ({ game, index, time: recentGameTime(game, lastUpdated) }))
+    .sort((a, b) => b.time - a.time || a.index - b.index)
+    .map(entry => entry.game);
+}
+
 function resultsItems(results) {
   if (!isRecord(results) || !isRecord(results.farmSummary) || !isRecord(results.farmSummary.raw)) {
     fail('data/results.json の形式が不正です');
@@ -159,12 +185,13 @@ function resultsItems(results) {
     source_url: 'https://sho5.org/results.html',
   }];
 
-  const recentGames = requireArray(results.recentGames, 'data/results.json recentGames').slice(0, 6);
+  const recentGames = sortRecentGames(
+    requireArray(results.recentGames, 'data/results.json recentGames'),
+    results.lastUpdated,
+  ).slice(0, 6);
   for (const game of recentGames) {
-    if (!isRecord(game)) fail('直近試合データの形式が不正です');
     const date = cleanText(game.date);
     const opponent = cleanText(game.opponent);
-    if (!date || !opponent) fail('直近試合データに日付または対戦相手がありません');
     const kind = cleanText(game.gameKind);
     const battingResults = cleanText(game.battingResults);
     items.push({
@@ -211,13 +238,13 @@ function youtubeItems(videos) {
     .map(video => {
       if (!isRecord(video)) fail('YouTubeデータの形式が不正です');
       const title = truncate(video.title, 72);
-      const description = truncate(video.description, 240);
+      const description = truncate(video.description, 200);
       if (!title) fail('YouTubeデータにタイトルがありません');
       return {
         id: `dynamic-youtube-${stableHash(video.url || `${title}|${video.publishedAt}`)}`,
         title: truncate(`YouTube動画: ${title}`, 80),
         text: truncate(
-          `${formatDate(video.publishedAt)}公開のYouTube動画「${title}」が紹介されています。${description ? `概要では「${description}」と紹介されています。` : ''}動画内の主張は、確認済みの事実とは限りません。`,
+          `【出典種別: YouTube動画（投稿者の主張）】動画タイトル・概要の内容は投稿者の主張であり、確認済みの事実として断定できません。${formatDate(video.publishedAt)}公開のYouTube動画「${title}」が紹介されています。${description ? `概要では「${description}」と紹介されています。` : ''}`,
           MAX_TEXT_LENGTH,
         ),
         keywords: ['YouTube', '動画', '最新動画', formatDate(video.publishedAt), truncate(title, 40)],
@@ -242,7 +269,7 @@ function fanReactionItems(posts, kind) {
         id: `dynamic-${kind}-reaction-${stableHash(url || `${post.createdAt}|${text}`)}`,
         title: `${label}のファン反応 ${formatDate(post.createdAt)}`,
         text: truncate(
-          `これは${label}に投稿されたファン反応で、確認済みの事実ではありません。${formatDate(post.createdAt)}に${author ? `${author}さんが` : ''}「${text}」と投稿しています。`,
+          `【出典種別: ${label}投稿（ファン反応）】これは${label}に投稿されたファン反応で、投稿者の主張であり、確認済みの事実ではありません。${formatDate(post.createdAt)}に${author ? `${author}さんが` : ''}「${text}」と投稿しています。`,
           MAX_TEXT_LENGTH,
         ),
         keywords: [label, 'ファン反応', '投稿', '最新投稿', formatDate(post.createdAt)],
@@ -259,6 +286,7 @@ export function buildKnowledge({
   youtubeVideos,
   bluesky,
   episodes = [],
+  preservedPodcastItems = null,
   updatedAt,
 }) {
   if (!isRecord(base) || !Array.isArray(base.items)) fail('ai/knowledge-base.json の形式が不正です');
@@ -268,7 +296,7 @@ export function buildKnowledge({
   const items = [
     ...base.items,
     ...resultsItems(results),
-    ...podcastItems(episodes),
+    ...(preservedPodcastItems ?? podcastItems(episodes)),
     ...youtubeItems(youtubeVideos),
     ...fanReactionItems(requireArray(xPosts, 'data/x-public.json'), 'x'),
     ...fanReactionItems(bluesky.posts, 'bluesky'),
@@ -305,8 +333,8 @@ async function fetchEpisodes(fetchImpl) {
     if (!Array.isArray(episodes)) throw new Error('配列ではありません');
     return episodes;
   } catch (error) {
-    console.warn(`Podcast episodesを取得できないため省略します: ${error.message}`);
-    return [];
+    console.warn(`Podcast episodesを取得できませんでした: ${error.message}`);
+    return null;
   }
 }
 
@@ -336,13 +364,31 @@ export async function generateKnowledge({
     if (!/読み込めません/.test(error.message)) throw error;
   }
 
+  // If the Podcast feed cannot be fetched, keep the Podcast items from the
+  // existing knowledge.json instead of silently deleting them. Without an
+  // existing file there is nothing to preserve, so fail without writing.
+  let preservedPodcastItems = null;
+  if (episodes === null) {
+    if (!existing) {
+      fail('Podcast episodesを取得できず、保持できる既存の ai/knowledge.json もありません');
+    }
+    validateKnowledge(existing);
+    preservedPodcastItems = existing.items
+      .filter(item => item.id.startsWith('dynamic-podcast-'))
+      .map(item => ({ ...item, keywords: [...item.keywords] }));
+    console.warn(
+      `既存のPodcast知識 ${preservedPodcastItems.length} 件を保持します`,
+    );
+  }
+
   const generated = buildKnowledge({
     base,
     results,
     xPosts,
     youtubeVideos,
     bluesky,
-    episodes,
+    episodes: episodes ?? [],
+    preservedPodcastItems,
     updatedAt: jstDate(now),
   });
 
