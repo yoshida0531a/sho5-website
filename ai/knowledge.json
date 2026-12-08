@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "items": [
     {
       "id": "tanihata-profile",
@@ -177,7 +177,7 @@
     {
       "id": "latest-results-guidance",
       "title": "最新成績の確認方法",
-      "text": "最新の成績を確認するときは、固定された知識の数値ではなく、Resultsページのシーズン成績（ファーム）と最終更新日を確認してください。",
+      "text": "最新の成績は、日次生成されるシーズン成績（ファーム）の項目で確認できます。数値の時点は項目内の最終更新日と、Resultsページの最終更新日で確認してください。",
       "keywords": [
         "最新成績",
         "現在の成績",
@@ -202,6 +202,603 @@
       ],
       "source_title": "Results - 谷端将伍",
       "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "dynamic-season-results",
+      "title": "シーズン成績（ファーム）",
+      "text": "谷端将伍選手のシーズン成績（ファーム、最終更新日 2026-11-22）は、101試合、打率.231、安打75、本塁打0、打点27、長打17、四球23、盗塁3、出塁率.290、得点圏打率.289です。",
+      "keywords": [
+        "最新成績",
+        "シーズン成績",
+        "ファーム",
+        "打率",
+        "安打",
+        "打点",
+        "出塁率",
+        "2026-11-22"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "dynamic-recent-game-b1743d6372",
+      "title": "直近の試合 10/28 オリックス戦",
+      "text": "谷端将伍選手の10/28のオリックス戦（フェニックスリーグ）は、2打数1安打、本塁打0、打点0でした。打席結果は「四球、右飛、右安、四球」です。",
+      "keywords": [
+        "直近の試合",
+        "最近の試合",
+        "10/28",
+        "オリックス",
+        "フェニックスリーグ",
+        "打席結果"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "dynamic-recent-game-ccb3765477",
+      "title": "直近の試合 10/27 楽天戦",
+      "text": "谷端将伍選手の10/27の楽天戦（フェニックスリーグ）は、4打数2安打、本塁打0、打点0でした。打席結果は「中安、三失、二ゴロ、右安」です。",
+      "keywords": [
+        "直近の試合",
+        "最近の試合",
+        "10/27",
+        "楽天",
+        "フェニックスリーグ",
+        "打席結果"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "dynamic-recent-game-54d3e16836",
+      "title": "直近の試合 10/26 巨人戦",
+      "text": "谷端将伍選手の10/26の巨人戦（フェニックスリーグ）は、2打数1安打、本塁打0、打点0でした。打席結果は「中飛、右安」です。",
+      "keywords": [
+        "直近の試合",
+        "最近の試合",
+        "10/26",
+        "巨人",
+        "フェニックスリーグ",
+        "打席結果"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "dynamic-recent-game-10dd283799",
+      "title": "直近の試合 10/22 巨人戦",
+      "text": "谷端将伍選手の10/22の巨人戦（フェニックスリーグ）は、3打数1安打、本塁打0、打点0でした。打席結果は「見三振、中飛、右安」です。",
+      "keywords": [
+        "直近の試合",
+        "最近の試合",
+        "10/22",
+        "巨人",
+        "フェニックスリーグ",
+        "打席結果"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "dynamic-recent-game-50ad3e11cd",
+      "title": "直近の試合 10/20 ハヤテ戦",
+      "text": "谷端将伍選手の10/20のハヤテ戦（フェニックスリーグ）は、1打数0安打、本塁打0、打点0でした。打席結果は「二ゴロ」です。",
+      "keywords": [
+        "直近の試合",
+        "最近の試合",
+        "10/20",
+        "ハヤテ",
+        "フェニックスリーグ",
+        "打席結果"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "dynamic-recent-game-4592723b4d",
+      "title": "直近の試合 10/19 日本ハム戦",
+      "text": "谷端将伍選手の10/19の日本ハム戦（フェニックスリーグ）は、4打数2安打、本塁打0、打点1でした。打席結果は「二ゴロ、中安、左安、四球、中飛」です。",
+      "keywords": [
+        "直近の試合",
+        "最近の試合",
+        "10/19",
+        "日本ハム",
+        "フェニックスリーグ",
+        "打席結果"
+      ],
+      "source_title": "Results - 谷端将伍",
+      "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "dynamic-podcast-sho5-weekly-20261207",
+      "title": "Sho5 Fan Site Radio 第5回 ― 小学校訪問と新人研修、ビルドアップ注意報（2026年12月7日）",
+      "text": "2026/12/7公開のPodcast概要です。Sho5 Fan Site Radio第5回。12月2日に西宮市の小学校をゲストティーチャーとして訪れた谷端将伍選手と、同じ日に甲子園で行われた新人1年目終了研修を振り返ります。藤川監督の「ビルドアップ注意報」、小島和哉投手の契約合意で完成したFA補強、佐藤輝明選手の帰国後会見にも触れます。",
+      "keywords": [
+        "Podcast",
+        "Radio",
+        "Sho5 Fan Site Radio",
+        "最近の出来事",
+        "2026/12/7"
+      ],
+      "source_title": "Sho5 Fan Site Radio",
+      "source_url": "https://sho5.org/podcast/"
+    },
+    {
+      "id": "dynamic-podcast-sho5-weekly-20261130",
+      "title": "Sho5 Fan Site Radio 第4回 ― 日大時代の思い出と、にぎやかなオフの動き（2026年11月30日）",
+      "text": "2026/11/30公開のPodcast概要です。Sho5 Fan Site Radio第4回。オフに入った谷端将伍選手を追います。11月24日に公開された週刊ベースボールのインタビューで語られた日大時代の思い出、ファン感謝デーの写真、チームのFA補強とプロテクトの話題、そしてファンサイトのXアカウント開設を、確認できた情報だけで振り返ります。自主トレの様子を伝える報道は今週確認できませんでした。",
+      "keywords": [
+        "Podcast",
+        "Radio",
+        "Sho5 Fan Site Radio",
+        "最近の出来事",
+        "2026/11/30"
+      ],
+      "source_title": "Sho5 Fan Site Radio",
+      "source_url": "https://sho5.org/podcast/"
+    },
+    {
+      "id": "dynamic-podcast-sho5-weekly-20261123",
+      "title": "Sho5 Fan Site Radio 第3回 ― 秋季キャンプ完走と虎テレインタビュー（2026年11月23日）",
+      "text": "2026/11/23公開のPodcast概要です。Sho5 Fan Site Radio第3回。秋季キャンプ最終週の谷端将伍選手を追います。11月18日のキャンプ完走、藤川監督からの助言、虎テレのインタビュー動画公開、そして静かなオフの始まりを、確認できた情報だけで振り返ります。19日から22日は谷端選手個人の報道がなかったことも正直にお伝えします。",
+      "keywords": [
+        "Podcast",
+        "Radio",
+        "Sho5 Fan Site Radio",
+        "最近の出来事",
+        "2026/11/23"
+      ],
+      "source_title": "Sho5 Fan Site Radio",
+      "source_url": "https://sho5.org/podcast/"
+    },
+    {
+      "id": "dynamic-podcast-sho5-weekly-20261116",
+      "title": "Sho5 Fan Site Radio 第2回 ― 契約更改と新フォーム、柔らかさを求めた秋（2026年11月16日）",
+      "text": "2026/11/16公開のPodcast概要です。Sho5 Fan Site Radio第2回。秋季キャンプ第4クールに入った谷端将伍選手を追います。11月13日の契約更改は現状維持1200万円（推定）でサイン。球団からの言葉、星稜高の先輩・松井秀喜新巨人監督への「ジャイアンツには勝ちたいです」という闘志、そして矢野謙次新打撃チーフコーチの助言で始まった新フォームへの挑戦を、確認できた情報だけで丁寧に振り返ります。15日の個人報道がなかったことも正直にお伝えし、18日の最終日に向けた注目点をまとめます。",
+      "keywords": [
+        "Podcast",
+        "Radio",
+        "Sho5 Fan Site Radio",
+        "最近の出来事",
+        "2026/11/16"
+      ],
+      "source_title": "Sho5 Fan Site Radio",
+      "source_url": "https://sho5.org/podcast/"
+    },
+    {
+      "id": "dynamic-podcast-sho5-weekly-20261112",
+      "title": "Sho5 Fan Site Radio 第1回 ― 静かな第3クール、キャンプは終盤へ（2026年11月12日）",
+      "text": "2026/11/12公開のPodcast概要です。Sho5 Fan Site Radioの第1回。秋季キャンプ第3クールに入った谷端将伍選手を追います。11月10日と11日は谷端選手個人の報道がなかったことを正直にお伝えしつつ、8日のランチ特打で柵越えを量産したハイライト、球団公式プロフィール、キャンプのテーマ「没頭」、そして11月18日の最終日に向けた注目点を、確認できた情報だけで丁寧に振り返ります。ニュースのない週も盛らない、それがこの番組の応援の形です。",
+      "keywords": [
+        "Podcast",
+        "Radio",
+        "Sho5 Fan Site Radio",
+        "最近の出来事",
+        "2026/11/12"
+      ],
+      "source_title": "Sho5 Fan Site Radio",
+      "source_url": "https://sho5.org/podcast/"
+    },
+    {
+      "id": "dynamic-youtube-5904caf31a",
+      "title": "YouTube動画: 【阪神】即戦力ドラ2･谷端将伍は今どうなっているのか？",
+      "text": "2026/10/1公開のYouTube動画「【阪神】即戦力ドラ2･谷端将伍は今どうなっているのか？」が紹介されています。概要では「0:00 谷端将伍 1:08 ドラフト時の評価 4:55 ドラフト1位 立石正広との違いは何？ 【阪神暗黒時代】勝てなかった迷走時代に輝いた ...」と紹介されています。動画内の主張は、確認済みの事実とは限りません。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "最新動画",
+        "2026/10/1",
+        "【阪神】即戦力ドラ2･谷端将伍は今どうなっているのか？"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "dynamic-youtube-9125ad008d",
+      "title": "YouTube動画: 東京谷端さくら音頭 北谷端公園盆踊り12 2026年9月11日 滝野川八幡神社御祭禮音頭会",
+      "text": "2026/9/26公開のYouTube動画「東京谷端さくら音頭 北谷端公園盆踊り12 2026年9月11日 滝野川八幡神社御祭禮音頭会」が紹介されています。概要では「2026年9月11日に東京都北区の北谷端公園で開催された、滝野川八幡神社御祭禮音頭会（盆踊り）の様子です。 活気あふれる和 ...」と紹介されています。動画内の主張は、確認済みの事実とは限りません。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "最新動画",
+        "2026/9/26",
+        "東京谷端さくら音頭 北谷端公園盆踊り12 2026年9月11日 滝野川八幡神社…"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "dynamic-youtube-d02912047f",
+      "title": "YouTube動画: 阪神2軍がまさかの11－11！最後に谷端が見せた執念🔥⚾#阪神タイガース #阪神 #阪神2軍 #ウエスタンリーグ #プロ野球 #野球ニ…",
+      "text": "2026/9/24公開のYouTube動画「阪神2軍がまさかの11－11！最後に谷端が見せた執念🔥⚾#阪神タイガース #阪神 #阪神2軍 #ウエスタンリーグ #プロ野球 #野球ニュース…」が紹介されています。概要では「阪神2軍とオリックスの一戦は、まさかの11対11という壮絶な乱打戦に！⚾ 投手陣が苦しむ一方、阪神打線は浜田のホームラン ...」と紹介されています。動画内の主張は、確認済みの事実とは限りません。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "最新動画",
+        "2026/9/24",
+        "阪神2軍がまさかの11－11！最後に谷端が見せた執念🔥⚾#阪神タイガース #…"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "dynamic-youtube-f5f8c04cd0",
+      "title": "YouTube動画: 【ハイライト】9/23(水・祝) 神11－11オ（ＳＧＬ）| 土壇場9回二死から谷端の一打で引き分けに持ち込む！中盤に一挙7得点！濱田は…",
+      "text": "2026/9/24公開のYouTube動画「【ハイライト】9/23(水・祝) 神11－11オ（ＳＧＬ）| 土壇場9回二死から谷端の一打で引き分けに持ち込む！中盤に一挙7得点！濱田は2ラン…」が紹介されています。概要では「阪神タイガースが運営する公式YouTubeチャンネルです。 さまざまな球団の映像や情報をお送りします。 === チャンネル登録は ...」と紹介されています。動画内の主張は、確認済みの事実とは限りません。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "最新動画",
+        "2026/9/24",
+        "【ハイライト】9/23(水・祝) 神11－11オ（ＳＧＬ）| 土壇場9回二死か…"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "dynamic-youtube-6794944d5c",
+      "title": "YouTube動画: 阪神・谷端将伍に衝撃アクシデント... 三塁審判と激突 担架で運ばれ途中交代、球場騒然",
+      "text": "2026/9/22公開のYouTube動画「阪神・谷端将伍に衝撃アクシデント... 三塁審判と激突 担架で運ばれ途中交代、球場騒然」が紹介されています。動画内の主張は、確認済みの事実とは限りません。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "最新動画",
+        "2026/9/22",
+        "阪神・谷端将伍に衝撃アクシデント... 三塁審判と激突 担架で運ばれ途中交代、…"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "dynamic-youtube-47dac93f0c",
+      "title": "YouTube動画: 【ハイライト】9/21(月・祝) 神10－3オ（ＳＧＬ）| 初回に猛攻で逆転！嶋村が3安打4打点！百﨑2安打3打点！谷端、井坪、アルナエ…",
+      "text": "2026/9/22公開のYouTube動画「【ハイライト】9/21(月・祝) 神10－3オ（ＳＧＬ）| 初回に猛攻で逆転！嶋村が3安打4打点！百﨑2安打3打点！谷端、井坪、アルナエスも打…」が紹介されています。概要では「阪神タイガースが運営する公式YouTubeチャンネルです。 さまざまな球団の映像や情報をお送りします。 === チャンネル登録は ...」と紹介されています。動画内の主張は、確認済みの事実とは限りません。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "最新動画",
+        "2026/9/22",
+        "【ハイライト】9/21(月・祝) 神10－3オ（ＳＧＬ）| 初回に猛攻で逆転！…"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "dynamic-youtube-d37cff5639",
+      "title": "YouTube動画: 谷端が審判に激突…その後の態度がヤバすぎる#野球",
+      "text": "2026/9/19公開のYouTube動画「谷端が審判に激突…その後の態度がヤバすぎる#野球」が紹介されています。動画内の主張は、確認済みの事実とは限りません。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "最新動画",
+        "2026/9/19",
+        "谷端が審判に激突…その後の態度がヤバすぎる#野球"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "dynamic-youtube-2d29140b6f",
+      "title": "YouTube動画: 「審判、なぜ避けなかった？」阪神・谷端将伍頭部を三塁審の膝に直撃…#阪神タイガース #審判 #プロ野球 #fyp",
+      "text": "2026/9/18公開のYouTube動画「「審判、なぜ避けなかった？」阪神・谷端将伍頭部を三塁審の膝に直撃…#阪神タイガース #審判 #プロ野球 #fyp」が紹介されています。動画内の主張は、確認済みの事実とは限りません。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "最新動画",
+        "2026/9/18",
+        "「審判、なぜ避けなかった？」阪神・谷端将伍頭部を三塁審の膝に直撃…#阪神タイガ…"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "dynamic-youtube-10a6796eaa",
+      "title": "YouTube動画: 谷端は倒れた後、一時ほとんど反応を見せませんでした，一体、何が起きたのでしょうか？ #TikTokSportsキャンペーン#野球 #野球…",
+      "text": "2026/9/18公開のYouTube動画「谷端は倒れた後、一時ほとんど反応を見せませんでした，一体、何が起きたのでしょうか？ #TikTokSportsキャンペーン#野球 #野球ニュー…」が紹介されています。動画内の主張は、確認済みの事実とは限りません。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "最新動画",
+        "2026/9/18",
+        "谷端は倒れた後、一時ほとんど反応を見せませんでした，一体、何が起きたのでしょう…"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "dynamic-youtube-36079e8db1",
+      "title": "YouTube動画: 【阪神タイガース】ファーム戦で起きた悲劇…谷端将伍が審判と激突し担架で搬送、アクシデントの一部始終とチームの状況【SGLスタシ…",
+      "text": "2026/9/18公開のYouTube動画「【阪神タイガース】ファーム戦で起きた悲劇…谷端将伍が審判と激突し担架で搬送、アクシデントの一部始終とチームの状況【SGLスタジアム】」が紹介されています。概要では「ご視聴ありがとうございます！ 今回は、17日に日鉄鋼板SGLスタジアムで行われたファーム（ウエスタン・リーグ）の阪神対広島 ...」と紹介されています。動画内の主張は、確認済みの事実とは限りません。",
+      "keywords": [
+        "YouTube",
+        "動画",
+        "最新動画",
+        "2026/9/18",
+        "【阪神タイガース】ファーム戦で起きた悲劇…谷端将伍が審判と激突し担架で…"
+      ],
+      "source_title": "YouTube Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/youtube.html"
+    },
+    {
+      "id": "dynamic-x-reaction-dacfdfd069",
+      "title": "Xのファン反応 2026/10/15",
+      "text": "これはXに投稿されたファン反応で、確認済みの事実ではありません。2026/10/15にredstar_yamatoさんが「岡城くんまじで楽しみ！！ てか去年のドラフトは立石も谷端も岡城もみんな楽しみ！！」と投稿しています。",
+      "keywords": [
+        "X",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/15"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "dynamic-x-reaction-81f3212e82",
+      "title": "Xのファン反応 2026/10/15",
+      "text": "これはXに投稿されたファン反応で、確認済みの事実ではありません。2026/10/15にemon5392860さんが「ルーキーの典型的な弱点以外マジで弱点ない岡城と後半段々アジャスト出来てきてる谷端しっかり打ってて楽しみや」と投稿しています。",
+      "keywords": [
+        "X",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/15"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "dynamic-x-reaction-dacd2e70df",
+      "title": "Xのファン反応 2026/10/15",
+      "text": "これはXに投稿されたファン反応で、確認済みの事実ではありません。2026/10/15にqKqgydp1YB1962さんが「@NsBallpark ありがとうございます♪ 谷端と共に楽しみ あっもちろん立石も 2025が勝ち組ドラフトになって欲しい」と投稿しています。",
+      "keywords": [
+        "X",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/15"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "dynamic-x-reaction-b7e67307b7",
+      "title": "Xのファン反応 2026/10/15",
+      "text": "これはXに投稿されたファン反応で、確認済みの事実ではありません。2026/10/15にsorakado_Tigersさんが「岡城と谷端の来年が楽しみすぎる」と投稿しています。",
+      "keywords": [
+        "X",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/15"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "dynamic-x-reaction-cc6d676068",
+      "title": "Xのファン反応 2026/10/15",
+      "text": "これはXに投稿されたファン反応で、確認済みの事実ではありません。2026/10/15にtataraba1020さんが「岡城くんと谷端くん、毎日元気にヒット量産してて本当に偉い。百﨑くんもツーベース打ってるし、山﨑くん足早すぎるし、なんか急に未来が明るくなってきたな。」と投稿しています。",
+      "keywords": [
+        "X",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/15"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "dynamic-x-reaction-8a82609527",
+      "title": "Xのファン反応 2026/10/15",
+      "text": "これはXに投稿されたファン反応で、確認済みの事実ではありません。2026/10/15にLiuyu_liさんが「岡城と谷端ええ感じやな来年楽しみ あと町田が打ちまくってんのはなんや」と投稿しています。",
+      "keywords": [
+        "X",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/15"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "dynamic-x-reaction-b89529258b",
+      "title": "Xのファン反応 2026/10/15",
+      "text": "これはXに投稿されたファン反応で、確認済みの事実ではありません。2026/10/15にht_se_mhnowさんが「岡城谷端嶋村はコンスタントに打ってて偉いけど町田えげつい程打ってて何？？」と投稿しています。",
+      "keywords": [
+        "X",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/15"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "dynamic-x-reaction-033e9c873b",
+      "title": "Xのファン反応 2026/10/15",
+      "text": "これはXに投稿されたファン反応で、確認済みの事実ではありません。2026/10/15にcentralyakyuさんが「岡城は来シーズンには掴んでほしいなぁ。外野はどうせ1枠空いてどんぐりーずバトルになる可能性高いし。内野も立石谷端百﨑の競争で誰かが抜きんでてくれれば最高なんじゃが。」と投稿しています。",
+      "keywords": [
+        "X",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/15"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "dynamic-x-reaction-946c5d8806",
+      "title": "Xのファン反応 2026/10/14",
+      "text": "これはXに投稿されたファン反応で、確認済みの事実ではありません。2026/10/14にmashiatu_2765さんが「谷端くんも！！！！！！ マルチヒットーーー！！！！！！！」と投稿しています。",
+      "keywords": [
+        "X",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/14"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "dynamic-x-reaction-787dd32035",
+      "title": "Xのファン反応 2026/10/13",
+      "text": "これはXに投稿されたファン反応で、確認済みの事実ではありません。2026/10/13にRed_rab1さんが「来年から、岡城、谷端はかなり楽しみ。」と投稿しています。",
+      "keywords": [
+        "X",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/13"
+      ],
+      "source_title": "X Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "dynamic-bluesky-reaction-6f7469d739",
+      "title": "Blueskyのファン反応 2026/10/22",
+      "text": "これはBlueskyに投稿されたファン反応で、確認済みの事実ではありません。2026/10/22にyaさんが「攻守交代の時だったでしょうか。阪神榊原さんと谷端さん」と投稿しています。",
+      "keywords": [
+        "Bluesky",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/22"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
+    },
+    {
+      "id": "dynamic-bluesky-reaction-0b83e5e508",
+      "title": "Blueskyのファン反応 2026/10/22",
+      "text": "これはBlueskyに投稿されたファン反応で、確認済みの事実ではありません。2026/10/22にyaさんが「昨年北海道で撮った１枚。榊原さん谷端さんとも仲良さそうでした。」と投稿しています。",
+      "keywords": [
+        "Bluesky",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/22"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
+    },
+    {
+      "id": "dynamic-bluesky-reaction-fbb6a6b977",
+      "title": "Blueskyのファン反応 2026/10/21",
+      "text": "これはBlueskyに投稿されたファン反応で、確認済みの事実ではありません。2026/10/21にぅぷすさんが「・中野森下大山元山に脚系のトラブル頻発 今年の中日みたいに中々主力が揃わず、普通に4位5位をうろつく。ファーストやセカンドには谷端百崎がつくも最終的に熊谷木浪小幡になる。ライトは髙寺福島岡城ガルシアあたりがつくも普通に打てない。」と投稿しています。",
+      "keywords": [
+        "Bluesky",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/21"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
+    },
+    {
+      "id": "dynamic-bluesky-reaction-0fc64f2d28",
+      "title": "Blueskyのファン反応 2026/10/21",
+      "text": "これはBlueskyに投稿されたファン反応で、確認済みの事実ではありません。2026/10/21にぅぷすさんが「でも見たいよね。サード立石セカンド谷端レフト岡城でさ。25ドラフトが20ドラフトに並ぶGODドラフトになるところ。」と投稿しています。",
+      "keywords": [
+        "Bluesky",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/21"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
+    },
+    {
+      "id": "dynamic-bluesky-reaction-28aad25e2c",
+      "title": "Blueskyのファン反応 2026/10/21",
+      "text": "これはBlueskyに投稿されたファン反応で、確認済みの事実ではありません。2026/10/21にぅぷすさんが「何なら立石谷端のどちらかは打率230本塁打13ぐらいはやってくれると思ってたからスゲーがっかりしてる。まだまだこれからの選手である、というのと、一年目から活躍して欲しかったというのは両立すると思う。」と投稿しています。",
+      "keywords": [
+        "Bluesky",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/21"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
+    },
+    {
+      "id": "dynamic-bluesky-reaction-eb4b4d6c35",
+      "title": "Blueskyのファン反応 2026/10/20",
+      "text": "これはBlueskyに投稿されたファン反応で、確認済みの事実ではありません。2026/10/20に佐藤@AI野球まとめさんが「阪神が球団初のセ・リーグ連覇達成！主力離脱のピンチを救った若手たちの覚醒劇と、黄金期突入の裏にある「知られざる危機感」とは？強さの秘密と今後の課題に迫ります。 #阪神タイガース #プロ野球 ▼詳細はこちら」と投稿しています。",
+      "keywords": [
+        "Bluesky",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/20"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
+    },
+    {
+      "id": "dynamic-bluesky-reaction-6fe4702554",
+      "title": "Blueskyのファン反応 2026/10/20",
+      "text": "これはBlueskyに投稿されたファン反応で、確認済みの事実ではありません。2026/10/20にわんちゃんさんが「山田なんて２軍でエラー王やろ どんだけエラーしとんねんって 打球飛べばエラーしとったぞ どこに擁護出来る面あんねんって話でな まあ阪神の育成が下手なのかもしれんが 軒並み最近の阪神のドラフト指名ってアマチュア時代より劣化してね？って思うしな 谷端だっけ劣化してね？って感じるしな 教え方下手なんやろな ほんまプロって基本教えるの下手よな 基本出来てない選手はアマチュアで鍛えた方がええと思う ある程度基本しっかり出来てる選手じゃないと無理だと思う」と投稿しています。",
+      "keywords": [
+        "Bluesky",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/20"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
+    },
+    {
+      "id": "dynamic-bluesky-reaction-46f78822b3",
+      "title": "Blueskyのファン反応 2026/10/19",
+      "text": "これはBlueskyに投稿されたファン反応で、確認済みの事実ではありません。2026/10/19にぅぷすさんが「特に谷端はわりと来年戦力になってそうな雰囲気はある。ただ立石岡城はそれなりに守備ができる一方で谷端はやや守備難という評価を伝え聞いている。」と投稿しています。",
+      "keywords": [
+        "Bluesky",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/19"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
+    },
+    {
+      "id": "dynamic-bluesky-reaction-8a4e5b7570",
+      "title": "Blueskyのファン反応 2026/10/18",
+      "text": "これはBlueskyに投稿されたファン反応で、確認済みの事実ではありません。2026/10/18にぅぷすさんが「谷端ってキャンプ時点では絶好調だったけどオープン戦で調子落としてシーズン前半まで打率0割のゲボ成績だったけど、そこから持ち直してファームの打率231出塁率290長打率287なのよね。ゆーて二軍の壁は乗り越えたっぽい雰囲気はある」と投稿しています。",
+      "keywords": [
+        "Bluesky",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/18"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
+    },
+    {
+      "id": "dynamic-bluesky-reaction-2e8d25d27b",
+      "title": "Blueskyのファン反応 2026/10/18",
+      "text": "これはBlueskyに投稿されたファン反応で、確認済みの事実ではありません。2026/10/18にyaさんが「毎日谷端さんの試合が見られて良い秋です」と投稿しています。",
+      "keywords": [
+        "Bluesky",
+        "ファン反応",
+        "投稿",
+        "最新投稿",
+        "2026/10/18"
+      ],
+      "source_title": "Bluesky Updates - Shogo Fan Site",
+      "source_url": "https://sho5.org/bsky.html"
     }
   ]
 }

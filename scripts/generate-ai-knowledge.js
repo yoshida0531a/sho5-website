@@ -1,0 +1,376 @@
+import { createHash } from 'node:crypto';
+import { readFile, rename, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const EPISODES_URL = 'https://sho5.org/podcast/episodes.json';
+const MAX_ITEMS = 60;
+const MAX_BYTES = 200 * 1024;
+const MAX_TEXT_LENGTH = 400;
+
+function fail(message) {
+  throw new Error(message);
+}
+
+function isRecord(value) {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function cleanText(value) {
+  return String(value ?? '')
+    .replace(/https?:\/\/\S+/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function truncate(value, maxLength) {
+  const text = cleanText(value);
+  if (text.length <= maxLength) return text;
+  return `${text.slice(0, Math.max(0, maxLength - 1)).trimEnd()}…`;
+}
+
+function stableHash(value) {
+  return createHash('sha256').update(String(value)).digest('hex').slice(0, 10);
+}
+
+export function parseDate(value) {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  const normalized = value.trim()
+    .replace(/\s+at\s+/i, ' ')
+    .replace(/(\d)(AM|PM)\b/i, '$1 $2');
+  const time = Date.parse(normalized);
+  return Number.isNaN(time) ? null : new Date(time);
+}
+
+function formatDate(value) {
+  const date = value instanceof Date ? value : parseDate(value);
+  if (!date) return '';
+  return date.toLocaleDateString('ja-JP', {
+    timeZone: 'Asia/Tokyo',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+  });
+}
+
+function newestFirst(items, dateOf) {
+  return items
+    .map((item, index) => ({ item, index, date: parseDate(dateOf(item)) }))
+    .filter(entry => entry.date)
+    .sort((a, b) => b.date - a.date || a.index - b.index)
+    .map(entry => entry.item);
+}
+
+function validateItem(item, label = item?.id ?? '(idなし)') {
+  if (!isRecord(item)) fail(`${label} はオブジェクトである必要があります`);
+  const keys = Object.keys(item).sort();
+  const expected = ['id', 'keywords', 'source_title', 'source_url', 'text', 'title'];
+  if (JSON.stringify(keys) !== JSON.stringify(expected)) {
+    fail(`${label} の項目がスキーマどおりではありません`);
+  }
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.id)) fail(`${label}.id が不正です`);
+  for (const key of ['title', 'text', 'source_title', 'source_url']) {
+    if (typeof item[key] !== 'string' || item[key] !== item[key].trim() || !item[key]) {
+      fail(`${label}.${key} が不正です`);
+    }
+  }
+  if (item.title.length > 80) fail(`${label}.title が長すぎます`);
+  if (item.text.length < 30 || item.text.length > MAX_TEXT_LENGTH) {
+    fail(`${label}.text の長さが不正です`);
+  }
+  if (!Array.isArray(item.keywords) || item.keywords.length < 2 || item.keywords.length > 12) {
+    fail(`${label}.keywords が不正です`);
+  }
+  const seenKeywords = new Set();
+  for (const keyword of item.keywords) {
+    if (typeof keyword !== 'string' || keyword !== keyword.trim() || !keyword || keyword.length > 40) {
+      fail(`${label}.keywords の要素が不正です`);
+    }
+    const normalized = keyword.toLocaleLowerCase('ja-JP');
+    if (seenKeywords.has(normalized)) fail(`${label}.keywords に重複があります`);
+    seenKeywords.add(normalized);
+  }
+  let url;
+  try {
+    url = new URL(item.source_url);
+  } catch {
+    fail(`${label}.source_url がURLではありません`);
+  }
+  if (
+    url.protocol !== 'https:' ||
+    url.hostname !== 'sho5.org' ||
+    url.username ||
+    url.password ||
+    url.port ||
+    url.search ||
+    url.hash
+  ) {
+    fail(`${label}.source_url は sho5.org 配下のHTTPS URLである必要があります`);
+  }
+  return item;
+}
+
+export function validateKnowledge(knowledge) {
+  if (!isRecord(knowledge)) fail('knowledge はオブジェクトである必要があります');
+  if (!Number.isInteger(knowledge.version) || knowledge.version < 1) fail('version が不正です');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(knowledge.updated_at ?? '')) fail('updated_at が不正です');
+  if (!Array.isArray(knowledge.items) || knowledge.items.length === 0) fail('items が不正です');
+  if (knowledge.items.length > MAX_ITEMS) fail(`items は ${MAX_ITEMS} 件以下である必要があります`);
+  const ids = new Set();
+  for (const item of knowledge.items) {
+    validateItem(item);
+    if (ids.has(item.id)) fail(`id が重複しています: ${item.id}`);
+    ids.add(item.id);
+  }
+  const bytes = Buffer.byteLength(`${JSON.stringify(knowledge, null, 2)}\n`, 'utf8');
+  if (bytes > MAX_BYTES) fail(`knowledge.json が ${MAX_BYTES} bytes を超えています`);
+  return knowledge;
+}
+
+function requireArray(value, label) {
+  if (!Array.isArray(value)) fail(`${label} は配列である必要があります`);
+  return value;
+}
+
+function resultsItems(results) {
+  if (!isRecord(results) || !isRecord(results.farmSummary) || !isRecord(results.farmSummary.raw)) {
+    fail('data/results.json の形式が不正です');
+  }
+  const raw = results.farmSummary.raw;
+  const required = ['試合', '打率', '安打', '本塁打', '打点', '四球', '盗塁', '出塁率', '得点圏'];
+  for (const key of required) {
+    if (typeof raw[key] !== 'string' || !raw[key]) fail(`成績データに ${key} がありません`);
+  }
+  if (typeof results.lastUpdated !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(results.lastUpdated)) {
+    fail('成績データの lastUpdated が不正です');
+  }
+  const longHits = ['二塁打', '三塁打', '本塁打']
+    .reduce((sum, key) => sum + (Number.parseInt(raw[key], 10) || 0), 0);
+  const items = [{
+    id: 'dynamic-season-results',
+    title: 'シーズン成績（ファーム）',
+    text: truncate(
+      `谷端将伍選手のシーズン成績（ファーム、最終更新日 ${results.lastUpdated}）は、${raw['試合']}試合、打率${raw['打率']}、安打${raw['安打']}、本塁打${raw['本塁打']}、打点${raw['打点']}、長打${longHits}、四球${raw['四球']}、盗塁${raw['盗塁']}、出塁率${raw['出塁率']}、得点圏打率${raw['得点圏']}です。`,
+      MAX_TEXT_LENGTH,
+    ),
+    keywords: ['最新成績', 'シーズン成績', 'ファーム', '打率', '安打', '打点', '出塁率', results.lastUpdated],
+    source_title: 'Results - 谷端将伍',
+    source_url: 'https://sho5.org/results.html',
+  }];
+
+  const recentGames = requireArray(results.recentGames, 'data/results.json recentGames').slice(0, 6);
+  for (const game of recentGames) {
+    if (!isRecord(game)) fail('直近試合データの形式が不正です');
+    const date = cleanText(game.date);
+    const opponent = cleanText(game.opponent);
+    if (!date || !opponent) fail('直近試合データに日付または対戦相手がありません');
+    const kind = cleanText(game.gameKind);
+    const battingResults = cleanText(game.battingResults);
+    items.push({
+      id: `dynamic-recent-game-${stableHash(`${date}|${opponent}|${battingResults}`)}`,
+      title: truncate(`直近の試合 ${date} ${opponent}戦`, 80),
+      text: truncate(
+        `谷端将伍選手の${date}の${opponent}戦${kind ? `（${kind}）` : ''}は、${cleanText(game.atBats)}打数${cleanText(game.hits)}安打、本塁打${cleanText(game.homeRuns)}、打点${cleanText(game.rbi)}でした。打席結果は「${battingResults}」です。`,
+        MAX_TEXT_LENGTH,
+      ),
+      keywords: ['直近の試合', '最近の試合', date, opponent, kind || '試合結果', '打席結果'],
+      source_title: 'Results - 谷端将伍',
+      source_url: 'https://sho5.org/results.html',
+    });
+  }
+  return items;
+}
+
+function podcastItems(episodes) {
+  return newestFirst(requireArray(episodes, 'Podcast episodes'), episode => episode?.date)
+    .slice(0, 5)
+    .map(episode => {
+      if (!isRecord(episode)) fail('Podcastエピソードの形式が不正です');
+      const episodeId = cleanText(episode.episode_id).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const title = truncate(episode.title, 80);
+      const description = truncate(
+        String(episode.description ?? '').replace(/LINEでも[\s\S]*$/, ''),
+        330,
+      );
+      if (!episodeId || !title || !description) fail('Podcastエピソードに必須項目がありません');
+      return {
+        id: `dynamic-podcast-${episodeId}`,
+        title,
+        text: truncate(`${formatDate(episode.date)}公開のPodcast概要です。${description}`, MAX_TEXT_LENGTH),
+        keywords: ['Podcast', 'Radio', 'Sho5 Fan Site Radio', '最近の出来事', formatDate(episode.date)],
+        source_title: 'Sho5 Fan Site Radio',
+        source_url: 'https://sho5.org/podcast/',
+      };
+    });
+}
+
+function youtubeItems(videos) {
+  return newestFirst(requireArray(videos, 'data/youtube-public.json'), video => video?.publishedAt)
+    .slice(0, 10)
+    .map(video => {
+      if (!isRecord(video)) fail('YouTubeデータの形式が不正です');
+      const title = truncate(video.title, 72);
+      const description = truncate(video.description, 240);
+      if (!title) fail('YouTubeデータにタイトルがありません');
+      return {
+        id: `dynamic-youtube-${stableHash(video.url || `${title}|${video.publishedAt}`)}`,
+        title: truncate(`YouTube動画: ${title}`, 80),
+        text: truncate(
+          `${formatDate(video.publishedAt)}公開のYouTube動画「${title}」が紹介されています。${description ? `概要では「${description}」と紹介されています。` : ''}動画内の主張は、確認済みの事実とは限りません。`,
+          MAX_TEXT_LENGTH,
+        ),
+        keywords: ['YouTube', '動画', '最新動画', formatDate(video.publishedAt), truncate(title, 40)],
+        source_title: 'YouTube Updates - Shogo Fan Site',
+        source_url: 'https://sho5.org/youtube.html',
+      };
+    });
+}
+
+function fanReactionItems(posts, kind) {
+  const isX = kind === 'x';
+  const label = isX ? 'X' : 'Bluesky';
+  return newestFirst(posts, post => post?.createdAt)
+    .slice(0, 10)
+    .map(post => {
+      if (!isRecord(post)) fail(`${label}データの形式が不正です`);
+      const text = truncate(post.text, 300);
+      if (!text) fail(`${label}データに本文がありません`);
+      const author = cleanText(isX ? post.userName : (post.displayName || post.handle));
+      const url = isX ? post.tweetUrl : post.postUrl;
+      return {
+        id: `dynamic-${kind}-reaction-${stableHash(url || `${post.createdAt}|${text}`)}`,
+        title: `${label}のファン反応 ${formatDate(post.createdAt)}`,
+        text: truncate(
+          `これは${label}に投稿されたファン反応で、確認済みの事実ではありません。${formatDate(post.createdAt)}に${author ? `${author}さんが` : ''}「${text}」と投稿しています。`,
+          MAX_TEXT_LENGTH,
+        ),
+        keywords: [label, 'ファン反応', '投稿', '最新投稿', formatDate(post.createdAt)],
+        source_title: isX ? 'X Updates - Shogo Fan Site' : 'Bluesky Updates - Shogo Fan Site',
+        source_url: isX ? 'https://sho5.org/x.html' : 'https://sho5.org/bsky.html',
+      };
+    });
+}
+
+export function buildKnowledge({
+  base,
+  results,
+  xPosts,
+  youtubeVideos,
+  bluesky,
+  episodes = [],
+  updatedAt,
+}) {
+  if (!isRecord(base) || !Array.isArray(base.items)) fail('ai/knowledge-base.json の形式が不正です');
+  if (!isRecord(bluesky) || !Array.isArray(bluesky.posts)) {
+    fail('data/bluesky-public.json の形式が不正です');
+  }
+  const items = [
+    ...base.items,
+    ...resultsItems(results),
+    ...podcastItems(episodes),
+    ...youtubeItems(youtubeVideos),
+    ...fanReactionItems(requireArray(xPosts, 'data/x-public.json'), 'x'),
+    ...fanReactionItems(bluesky.posts, 'bluesky'),
+  ];
+  return validateKnowledge({
+    version: base.version ?? 1,
+    updated_at: updatedAt,
+    items,
+  });
+}
+
+async function readJson(filePath, label) {
+  let text;
+  try {
+    text = await readFile(filePath, 'utf8');
+  } catch (error) {
+    fail(`${label} を読み込めません: ${error.message}`);
+  }
+  try {
+    return JSON.parse(text);
+  } catch (error) {
+    fail(`${label} のJSONが壊れています: ${error.message}`);
+  }
+}
+
+async function fetchEpisodes(fetchImpl) {
+  try {
+    const response = await fetchImpl(EPISODES_URL, {
+      headers: { accept: 'application/json' },
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const episodes = await response.json();
+    if (!Array.isArray(episodes)) throw new Error('配列ではありません');
+    return episodes;
+  } catch (error) {
+    console.warn(`Podcast episodesを取得できないため省略します: ${error.message}`);
+    return [];
+  }
+}
+
+function jstDate(now) {
+  return now.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
+}
+
+export async function generateKnowledge({
+  rootDir = ROOT_DIR,
+  fetchImpl = fetch,
+  now = new Date(),
+} = {}) {
+  const [base, results, xPosts, youtubeVideos, bluesky, episodes] = await Promise.all([
+    readJson(path.join(rootDir, 'ai/knowledge-base.json'), 'ai/knowledge-base.json'),
+    readJson(path.join(rootDir, 'data/results.json'), 'data/results.json'),
+    readJson(path.join(rootDir, 'data/x-public.json'), 'data/x-public.json'),
+    readJson(path.join(rootDir, 'data/youtube-public.json'), 'data/youtube-public.json'),
+    readJson(path.join(rootDir, 'data/bluesky-public.json'), 'data/bluesky-public.json'),
+    fetchEpisodes(fetchImpl),
+  ]);
+
+  const outputPath = path.join(rootDir, 'ai/knowledge.json');
+  let existing = null;
+  try {
+    existing = await readJson(outputPath, 'ai/knowledge.json');
+  } catch (error) {
+    if (!/読み込めません/.test(error.message)) throw error;
+  }
+
+  const generated = buildKnowledge({
+    base,
+    results,
+    xPosts,
+    youtubeVideos,
+    bluesky,
+    episodes,
+    updatedAt: jstDate(now),
+  });
+
+  if (
+    existing &&
+    existing.version === generated.version &&
+    JSON.stringify(existing.items) === JSON.stringify(generated.items)
+  ) {
+    return { changed: false, knowledge: existing, outputPath };
+  }
+
+  const temporaryPath = `${outputPath}.tmp`;
+  await writeFile(temporaryPath, `${JSON.stringify(generated, null, 2)}\n`, 'utf8');
+  await rename(temporaryPath, outputPath);
+  return { changed: true, knowledge: generated, outputPath };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  generateKnowledge()
+    .then(({ changed, knowledge }) => {
+      console.log(
+        changed
+          ? `Generated ai/knowledge.json (${knowledge.items.length} items)`
+          : `ai/knowledge.json is unchanged (${knowledge.items.length} items)`,
+      );
+    })
+    .catch(error => {
+      console.error(error);
+      process.exitCode = 1;
+    });
+}

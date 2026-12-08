@@ -1,0 +1,238 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+
+import {
+  buildKnowledge,
+  generateKnowledge,
+  parseDate,
+  validateKnowledge,
+} from '../scripts/generate-ai-knowledge.js';
+
+const base = {
+  version: 1,
+  updated_at: '2026-12-08',
+  items: [{
+    id: 'base-item',
+    title: '固定知識',
+    text: 'これは日次生成で上書きされない固定知識のテスト項目です。十分な長さがあります。',
+    keywords: ['固定知識', 'テスト'],
+    source_title: 'Sho5 Fan Site',
+    source_url: 'https://sho5.org/',
+  }],
+};
+
+const results = {
+  lastUpdated: '2026-12-08',
+  farmSummary: {
+    raw: {
+      '試合': '101',
+      '打率': '.231',
+      '安打': '75',
+      '二塁打': '16',
+      '三塁打': '1',
+      '本塁打': '0',
+      '打点': '27',
+      '四球': '23',
+      '盗塁': '3',
+      '出塁率': '.290',
+      '得点圏': '.289',
+    },
+  },
+  recentGames: Array.from({ length: 8 }, (_, index) => ({
+    date: `12/${index + 1}`,
+    gameKind: 'ファーム',
+    opponent: `相手${index + 1}`,
+    atBats: '4',
+    hits: '2',
+    homeRuns: '0',
+    rbi: '1',
+    battingResults: '中安、右安',
+  })),
+};
+
+function datedItems(count, make) {
+  return Array.from({ length: count }, (_, index) => make(index));
+}
+
+const episodes = datedItems(7, index => ({
+  episode_id: `sho5-weekly-2026120${index + 1}`,
+  title: `第${index + 1}回`,
+  description: `第${index + 1}回の概要です。谷端将伍選手の最近の出来事を振り返ります。`,
+  date: `2026-12-0${index + 1}`,
+}));
+
+const youtubeVideos = datedItems(12, index => ({
+  title: `動画${index + 1}`,
+  description: `動画${index + 1}の概要です。`,
+  url: `https://www.youtube.com/watch?v=video${index + 1}`,
+  publishedAt: `December ${index + 1}, 2026 at 10:00AM`,
+}));
+
+const xPosts = datedItems(12, index => ({
+  text: `谷端選手への応援投稿${index + 1}です。`,
+  userName: `fan${index + 1}`,
+  tweetUrl: `https://x.com/fan${index + 1}/status/${index + 1}`,
+  createdAt: `December ${index + 1}, 2026 at 10:00AM`,
+}));
+
+const bluesky = {
+  fetchedAt: '2026-12-08T00:00:00.000Z',
+  posts: datedItems(12, index => ({
+    text: `谷端選手へのBluesky投稿${index + 1}です。`,
+    handle: `fan${index + 1}.bsky.social`,
+    displayName: `fan${index + 1}`,
+    postUrl: `https://bsky.app/profile/fan${index + 1}/post/${index + 1}`,
+    createdAt: `2026-12-${String(index + 1).padStart(2, '0')}T10:00:00.000Z`,
+  })),
+};
+
+function build(overrides = {}) {
+  return buildKnowledge({
+    base,
+    results,
+    xPosts,
+    youtubeVideos,
+    bluesky,
+    episodes,
+    updatedAt: '2026-12-09',
+    ...overrides,
+  });
+}
+
+test('英語日付とISO日付を解釈できる', () => {
+  assert.equal(parseDate('December 9, 2026 at 10:00AM').getUTCFullYear(), 2026);
+  assert.equal(parseDate('2026-12-09T10:00:00.000Z').getUTCDate(), 9);
+  assert.equal(parseDate('not a date'), null);
+});
+
+test('固定知識と動的知識を結合し、成績数値と最終更新日を含む', () => {
+  const knowledge = build();
+  assert.equal(knowledge.items[0].id, 'base-item');
+  const stats = knowledge.items.find(item => item.id === 'dynamic-season-results');
+  assert.match(stats.text, /2026-12-08/);
+  assert.match(stats.text, /打率\.231/);
+  assert.match(stats.text, /安打75/);
+  assert.match(stats.text, /打点27/);
+});
+
+test('動的項目の件数上限と新しい順選択が正しい', () => {
+  const knowledge = build();
+  const byPrefix = prefix => knowledge.items.filter(item => item.id.startsWith(prefix));
+  assert.equal(byPrefix('dynamic-recent-game-').length, 6);
+  assert.equal(byPrefix('dynamic-podcast-').length, 5);
+  assert.equal(byPrefix('dynamic-youtube-').length, 10);
+  assert.equal(byPrefix('dynamic-x-reaction-').length, 10);
+  assert.equal(byPrefix('dynamic-bluesky-reaction-').length, 10);
+  assert.match(byPrefix('dynamic-podcast-')[0].title, /第7回/);
+  assert.match(byPrefix('dynamic-youtube-')[0].title, /動画12/);
+  assert.match(byPrefix('dynamic-x-reaction-')[0].text, /応援投稿12/);
+  assert.match(byPrefix('dynamic-bluesky-reaction-')[0].text, /Bluesky投稿12/);
+  assert.ok(knowledge.items.length <= 60);
+});
+
+test('XとBlueskyはファン反応として区別される', () => {
+  const knowledge = build();
+  for (const item of knowledge.items.filter(item => item.id.includes('-reaction-'))) {
+    assert.match(item.title, /ファン反応/);
+    assert.match(item.text, /確認済みの事実ではありません/);
+  }
+});
+
+test('重複ID、出典URL、本文長、項目数を検証する', () => {
+  const knowledge = build();
+  assert.throws(
+    () => validateKnowledge({ ...knowledge, items: [...knowledge.items, knowledge.items[0]] }),
+    /重複/,
+  );
+  assert.throws(
+    () => validateKnowledge({
+      ...knowledge,
+      items: [{ ...knowledge.items[0], source_url: 'https://example.com/' }],
+    }),
+    /sho5\.org/,
+  );
+  assert.throws(
+    () => validateKnowledge({
+      ...knowledge,
+      items: [{ ...knowledge.items[0], text: '短い' }],
+    }),
+    /text/,
+  );
+  assert.throws(
+    () => validateKnowledge({
+      ...knowledge,
+      items: Array.from({ length: 61 }, (_, index) => ({
+        ...knowledge.items[0],
+        id: `item-${index}`,
+      })),
+    }),
+    /60 件以下/,
+  );
+});
+
+async function writeFixture(rootDir, { brokenResults = false } = {}) {
+  await mkdir(path.join(rootDir, 'ai'), { recursive: true });
+  await mkdir(path.join(rootDir, 'data'), { recursive: true });
+  await writeFile(path.join(rootDir, 'ai/knowledge-base.json'), JSON.stringify(base));
+  await writeFile(
+    path.join(rootDir, 'data/results.json'),
+    brokenResults ? '{broken' : JSON.stringify(results),
+  );
+  await writeFile(path.join(rootDir, 'data/x-public.json'), JSON.stringify(xPosts));
+  await writeFile(path.join(rootDir, 'data/youtube-public.json'), JSON.stringify(youtubeVideos));
+  await writeFile(path.join(rootDir, 'data/bluesky-public.json'), JSON.stringify(bluesky));
+}
+
+test('入力破損時は既存knowledge.jsonを上書きしない', async () => {
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-knowledge-'));
+  await writeFixture(rootDir, { brokenResults: true });
+  const existing = `${JSON.stringify(build(), null, 2)}\n`;
+  await writeFile(path.join(rootDir, 'ai/knowledge.json'), existing);
+
+  await assert.rejects(
+    generateKnowledge({
+      rootDir,
+      fetchImpl: async () => ({ ok: true, json: async () => episodes }),
+      now: new Date('2026-12-09T00:00:00.000Z'),
+    }),
+    /JSONが壊れています/,
+  );
+  assert.equal(await readFile(path.join(rootDir, 'ai/knowledge.json'), 'utf8'), existing);
+});
+
+test('内容不変時はupdated_atだけの差分を出さない', async () => {
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-knowledge-'));
+  await writeFixture(rootDir);
+  const fetchImpl = async () => ({ ok: true, json: async () => episodes });
+
+  const first = await generateKnowledge({
+    rootDir,
+    fetchImpl,
+    now: new Date('2026-12-09T00:00:00.000Z'),
+  });
+  const firstText = await readFile(path.join(rootDir, 'ai/knowledge.json'), 'utf8');
+  const second = await generateKnowledge({
+    rootDir,
+    fetchImpl,
+    now: new Date('2026-12-10T00:00:00.000Z'),
+  });
+
+  assert.equal(first.changed, true);
+  assert.equal(second.changed, false);
+  assert.equal(await readFile(path.join(rootDir, 'ai/knowledge.json'), 'utf8'), firstText);
+});
+
+test('Podcast取得失敗時はその部分だけ省略する', async () => {
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-knowledge-'));
+  await writeFixture(rootDir);
+  const result = await generateKnowledge({
+    rootDir,
+    fetchImpl: async () => { throw new Error('offline'); },
+    now: new Date('2026-12-09T00:00:00.000Z'),
+  });
+  assert.equal(result.knowledge.items.some(item => item.id.startsWith('dynamic-podcast-')), false);
+  assert.equal(result.knowledge.items.some(item => item.id === 'dynamic-season-results'), true);
+});
