@@ -92,6 +92,15 @@ test('ページは共通CSSを使い、保存や外部依存を持たない', ()
   assert.doesNotMatch(html, /token|トークン/i);
 });
 
+test('キーボード表示時の低いviewportでも入力欄を押し出さない', () => {
+  for (const selector of ['main\\.container', '\\.chat-card', '\\.chat-messages']) {
+    assert.match(html, new RegExp(`${selector} \\{[^}]*min-height: 0;`));
+  }
+  assert.match(html, /body \{[^}]*height: 100dvh;/);
+  assert.doesNotMatch(html, /body \{[^}]*min-height: 100dvh;/);
+  assert.doesNotMatch(html, /\.chat-messages \{[^}]*min-height: 240px;/);
+});
+
 test('表示はtextContentを使い、推論先はprovider境界で分離されている', () => {
   assert.match(script, /textContent = content/);
   assert.doesNotMatch(script, /innerHTML/);
