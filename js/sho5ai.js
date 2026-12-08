@@ -6,7 +6,7 @@
 // on capable devices and fall back to the server API, without changing the
 // UI. No model is downloaded by this page.
 
-export const MAX_INPUT_LENGTH = 1000;
+export const MAX_INPUT_LENGTH = 500;
 export const MAX_HISTORY_MESSAGES = 20;
 export const API_TIMEOUT_MS = 30000;
 export const OFFLINE_MESSAGE = 'sho5aiは現在利用できません。時間をおいて、もう一度お試しください。';

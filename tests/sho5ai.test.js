@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {
   createApiChatProvider,
+  MAX_INPUT_LENGTH,
   normalizeQuestion,
   parseChatResponse,
   safeSourceUrl,
@@ -13,8 +14,11 @@ const html = readFileSync(new URL('../sho5ai.html', import.meta.url), 'utf8');
 const script = readFileSync(new URL('../js/sho5ai.js', import.meta.url), 'utf8');
 
 test('空文字と長すぎる質問は送信対象にしない', () => {
+  assert.equal(MAX_INPUT_LENGTH, 500);
+  assert.match(html, /maxlength="500"/);
   assert.equal(normalizeQuestion('  '), null);
-  assert.equal(normalizeQuestion('あ'.repeat(1001)), null);
+  assert.equal(normalizeQuestion('あ'.repeat(500)), 'あ'.repeat(500));
+  assert.equal(normalizeQuestion('あ'.repeat(501)), null);
   assert.equal(normalizeQuestion('  谷端選手について教えて  '), '谷端選手について教えて');
 });
 
