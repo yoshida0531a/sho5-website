@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sho5ai</title>
+  <meta name="description" content="谷端将伍とsho5.org掲載情報に答えるチャット。">
+  <meta name="robots" content="noindex, follow">
+  <link rel="stylesheet" href="css/site.css">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    main.container {
+      flex: 1;
+      display: flex;
+      width: 100%;
+    }
+    .chat-card {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      margin-bottom: 0;
+    }
+    .chat-messages {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 240px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .chat-message {
+      max-width: 86%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    .chat-message-user {
+      align-self: flex-end;
+      background: #111;
+      color: #fff;
+    }
+    .chat-message-assistant {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid #ececec;
+    }
+    .chat-sources {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .chat-sources a { color: #0057cc; }
+    .chat-status {
+      min-height: 22px;
+      margin: 10px 2px 0;
+      font-size: 13px;
+      color: #666;
+    }
+    .chat-form {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .chat-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      max-height: 120px;
+      padding: 11px 12px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      font: inherit;
+      font-size: 16px;
+      line-height: 1.5;
+      resize: vertical;
+      background: #fff;
+      color: #111;
+    }
+    .chat-submit {
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 999px;
+      background: #111;
+      color: #fff;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chat-submit:disabled,
+    .chat-input:disabled { opacity: 0.55; cursor: default; }
+    .chat-input:focus-visible,
+    .chat-submit:focus-visible,
+    .top-link:focus-visible {
+      outline: 2px solid #0057cc;
+      outline-offset: 2px;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <a class="top-link" href="index.html" aria-label="トップページへ戻る">←</a>
+  <header>sho5ai</header>
+
+  <main class="container">
+    <section class="card chat-card" aria-label="sho5aiチャット">
+      <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="会話"></div>
+      <p id="chat-status" class="chat-status" role="status" aria-live="polite"></p>
+      <form id="chat-form" class="chat-form">
+        <label class="visually-hidden" for="chat-input">質問</label>
+        <textarea id="chat-input" class="chat-input" rows="1" maxlength="1000" placeholder="質問を入力" autocomplete="off"></textarea>
+        <button id="chat-submit" class="chat-submit" type="submit">送信</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="js/sho5ai.js"></script>
+</body>
+</html>
