@@ -76,6 +76,13 @@ period: { from: '2026-08-27', to: '2026-10-21'},
 assert.throws(
 () => assertInitialXArchiveSnapshot({
 posts: 3364,
+period: { from: '2026-08-27', to: '2026-10-21'},
+}),
+/初期スナップショットと異なります.*手作業キュレーションを更新/,
+);
+assert.throws(
+() => assertInitialXArchiveSnapshot({
+posts: 3364,
 period: { from: '2026-08-27', to: '2026-10-22'},
 }),
 /初期スナップショットと異なります.*手作業キュレーションを更新/,
@@ -111,6 +118,14 @@ source => source.url.endsWith('/status/2104550183145275519'),
 assert.ok(bodyBuilding);
 assert.equal(bodyBuilding.date, '2026-09-28');
 assert.deepEqual(bodyBuilding.used_for, ['x-archive-themes-expectations-concerns']);
+
+const longHitPower = archive.source_posts.find(
+source => source.url.endsWith('/status/2104539957503381712'),
+);
+assert.ok(longHitPower);
+assert.equal(longHitPower.date, '2026-09-28');
+assert.deepEqual(longHitPower.used_for, ['x-archive-themes-expectations-concerns']);
+assert.equal(archive.source_posts.length, 43);
 
 for (const item of archive.items) {
 assert.equal(item.source_url, 'https://sho5.org/x.html');

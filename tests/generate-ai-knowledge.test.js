@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -200,6 +200,37 @@ test('XとBlueskyはファン反応として区別される', () => {
   }
 });
 
+test('日次ファン反応から投稿者名とメンションを除く', () => {
+  const knowledge = build({
+    xPosts: [{
+      text: '@mentioned_account secret_fan 谷端選手への応援です。＠another_account',
+      userName: 'secret_fan',
+      tweetUrl: 'https://x.com/secret_fan/status/1',
+      createdAt: 'December 12, 2026 at 10:00AM',
+    }],
+    bluesky: {
+      fetchedAt: '2026-12-08T00:00:00.000Z',
+      posts: [{
+        text: '@mentioned.example secret-name 谷端選手への応援です。',
+        handle: 'secret.example',
+        displayName: 'secret-name',
+        postUrl: 'https://bsky.app/profile/secret.example/post/1',
+        createdAt: '2026-12-12T10:00:00.000Z',
+      }],
+    },
+  });
+  const reactions = knowledge.items.filter(item => item.id.includes('-reaction-'));
+  assert.equal(reactions.length, 2);
+  for (const item of reactions) {
+    assert.doesNotMatch(item.text, /secret_fan|secret-name|secret\.example|mentioned|another_account|[@＠]/);
+    assert.match(item.text, /谷端選手への応援です/);
+  }
+  assert.equal(
+    reactions.find(item => item.id.startsWith('dynamic-x-')).source_url,
+    'https://sho5.org/x.html',
+  );
+});
+
 test('公式・報道系候補YouTubeと公式Xを優先し、釣りタイトルと重複を除く', () => {
   const knowledge = build({
     youtubeVideos: [
@@ -384,6 +415,25 @@ test('Podcast取得失敗時、既存knowledge.jsonが壊れていれば上書�
     /JSONが壊れています/,
   );
   assert.equal(await readFile(path.join(rootDir, 'ai/knowledge.json'), 'utf8'), '{broken');
+});
+
+test('既存knowledge.jsonの読み取り異常を欠損と誤認して上書きしない', async () => {
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-existing-unreadable-'));
+  await writeFixture(rootDir);
+  const outputPath = path.join(rootDir, 'ai/knowledge.json');
+  // A directory at the output path produces EISDIR on read. It must not be
+  // treated like ENOENT and replaced by a newly generated file.
+  await mkdir(outputPath);
+
+  await assert.rejects(
+    generateKnowledge({
+      rootDir,
+      fetchImpl: async () => ({ ok: true, json: async () => episodes }),
+      now: new Date('2026-12-09T00:00:00.000Z'),
+    }),
+    /ai\/knowledge\.json を読み込めません/,
+  );
+  assert.equal((await stat(outputPath)).isDirectory(), true);
 });
 
 test('Xアーカイブ欠損だけを任意とし、破損・読み取り不能では失敗する', async () => {
