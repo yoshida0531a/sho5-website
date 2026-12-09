@@ -134,13 +134,11 @@ test('ページは共通CSSを使い、保存や外部依存を持たない', ()
   assert.doesNotMatch(html, /token|トークン/i);
 });
 
-test('質問例ボタンは3件で、押すとそのまま送信し会話開始後に隠れる', () => {
+test('質問例ボタンは1件で、押すとそのまま送信し会話開始後に隠れる', () => {
   const questions = [
     '谷端将伍選手のプロフィールを教えて',
-    '今シーズンのファーム成績を教えて',
-    'Xの投稿では、ファンはどんな点に期待していますか？',
   ];
-  assert.equal((html.match(/class="chat-suggestion"/g) ?? []).length, 3);
+  assert.equal((html.match(/class="chat-suggestion"/g) ?? []).length, 1);
   for (const question of questions) {
     assert.ok(html.includes(`data-question="${question}">${question}</button>`));
     assert.equal(normalizeQuestion(question), question);
