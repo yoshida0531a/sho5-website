@@ -108,6 +108,44 @@ test('英語日付とISO日付を解釈できる', () => {
   assert.equal(parseDate('not a date'), null);
 });
 
+test('タイムゾーンなし日時は実行環境によらず日本時間として解釈する', () => {
+  // 21:24 JST is 12:24 UTC on the same calendar day. Under TZ=UTC the old
+  // Date.parse behaviour displayed this as 2026/5/9 in Japan.
+  assert.equal(
+    parseDate('May 8, 2026 at 09:24PM').toISOString(),
+    '2026-05-08T12:24:00.000Z',
+  );
+  assert.equal(
+    parseDate('May 8, 2026 at 12:30AM').toISOString(),
+    '2026-05-07T15:30:00.000Z',
+  );
+  assert.equal(
+    parseDate('2026-05-08T21:24:00').toISOString(),
+    '2026-05-08T12:24:00.000Z',
+  );
+
+  const knowledge = build({
+    youtubeVideos: [{
+      title: '谷端将伍 動画',
+      channel: '',
+      description: '',
+      url: 'https://www.youtube.com/watch?v=date-boundary',
+      publishedAt: 'May 8, 2026 at 09:24PM',
+    }],
+    xPosts: [{
+      text: '谷端選手への応援投稿です。',
+      userName: 'fan',
+      tweetUrl: 'https://x.com/fan/status/date-boundary',
+      createdAt: 'May 8, 2026 at 09:24PM',
+    }],
+  });
+  const youtube = knowledge.items.find(item => item.id.startsWith('dynamic-youtube-'));
+  const x = knowledge.items.find(item => item.id.startsWith('dynamic-x-'));
+  assert.match(youtube.text, /2026\/5\/8公開/);
+  assert.doesNotMatch(youtube.text, /2026\/5\/9公開/);
+  assert.match(x.text, /2026\/5\/8に/);
+});
+
 test('固定知識と動的知識を結合し、成績数値と最終更新日を含む', () => {
   const knowledge = build();
   assert.equal(knowledge.items[0].id, 'base-item');
@@ -146,12 +184,12 @@ test('XとBlueskyはファン反応として区別される', () => {
   }
 });
 
-test('公式・報道系YouTubeと公式Xを優先し、釣りタイトルと重複を除く', () => {
+test('公式・報道系候補YouTubeと公式Xを優先し、釣りタイトルと重複を除く', () => {
   const knowledge = build({
     youtubeVideos: [
       { title: '谷端将伍 衝撃速報', description: '', url: 'https://www.youtube.com/watch?v=clickbait', publishedAt: 'December 12, 2026 at 10:00AM' },
-      { title: '【ハイライト】谷端将伍が適時打', description: '', url: 'https://www.youtube.com/watch?v=highlight', publishedAt: 'December 1, 2026 at 10:00AM' },
-      { title: '【ハイライト】谷端将伍が適時打 #阪神', description: '', url: 'https://www.youtube.com/watch?v=duplicate', publishedAt: 'December 2, 2026 at 10:00AM' },
+      { title: '【ハイライト】谷端将伍が適時打', channel: '', description: '', url: 'https://www.youtube.com/watch?v=highlight', publishedAt: 'December 1, 2026 at 10:00AM' },
+      { title: '【ハイライト】谷端将伍が適時打 #阪神', channel: '', description: '', url: 'https://www.youtube.com/watch?v=duplicate', publishedAt: 'December 2, 2026 at 10:00AM' },
     ],
     xPosts: [
       { text: '公式発表です。', userName: 'TigersDreamlink', tweetUrl: 'https://x.com/TigersDreamlink/status/1', createdAt: 'December 1, 2026 at 10:00AM' },
@@ -160,7 +198,10 @@ test('公式・報道系YouTubeと公式Xを優先し、釣りタイトルと重
   });
   const youtube = knowledge.items.filter(item => item.id.startsWith('dynamic-youtube-'));
   assert.equal(youtube.length, 1);
-  assert.match(youtube[0].text, /YouTube公式・報道系動画/);
+  assert.match(youtube[0].text, /YouTube公式・報道系候補動画/);
+  assert.match(youtube[0].text, /チャンネル情報がないため、公式確認済みではありません/);
+  assert.doesNotMatch(youtube[0].text, /YouTube公式・報道系動画/);
+  assert.ok(youtube[0].keywords.includes('公式・報道系候補動画'));
   const official = knowledge.items.find(item => item.id.startsWith('dynamic-x-official-'));
   assert.match(official.text, /X公式アカウント投稿/);
 });

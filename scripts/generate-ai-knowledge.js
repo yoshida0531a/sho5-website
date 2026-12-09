@@ -34,12 +34,78 @@ function stableHash(value) {
   return createHash('sha256').update(String(value)).digest('hex').slice(0, 10);
 }
 
+const MONTHS = {
+  january: 0,
+  february: 1,
+  march: 2,
+  april: 3,
+  may: 4,
+  june: 5,
+  july: 6,
+  august: 7,
+  september: 8,
+  october: 9,
+  november: 10,
+  december: 11,
+};
+
 export function parseDate(value) {
   if (typeof value !== 'string' || !value.trim()) return null;
-  const normalized = value.trim()
-    .replace(/\s+at\s+/i, ' ')
-    .replace(/(\d)(AM|PM)\b/i, '$1 $2');
-  const time = Date.parse(normalized);
+  const text = value.trim();
+
+  // IFTTT-style timestamps have no timezone and record Japan wall-clock
+  // time. Parse them explicitly so the result does not depend on the
+  // timezone of the machine running the daily generation.
+  const english = /^([A-Za-z]+)\s+(\d{1,2}),\s+(\d{4})(?:\s+at)?\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)$/i
+    .exec(text);
+  if (english) {
+    const month = MONTHS[english[1].toLowerCase()];
+    const day = Number(english[2]);
+    const year = Number(english[3]);
+    let hour = Number(english[4]);
+    const minute = Number(english[5]);
+    const second = Number(english[6] ?? 0);
+    const meridiem = english[7].toUpperCase();
+    if (month === undefined || hour < 1 || hour > 12 || minute > 59 || second > 59) {
+      return null;
+    }
+    if (meridiem === 'PM' && hour !== 12) hour += 12;
+    if (meridiem === 'AM' && hour === 12) hour = 0;
+    const date = new Date(Date.UTC(year, month, day, hour - 9, minute, second));
+    const jst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+    if (
+      jst.getUTCFullYear() !== year ||
+      jst.getUTCMonth() !== month ||
+      jst.getUTCDate() !== day
+    ) {
+      return null;
+    }
+    return date;
+  }
+
+  // A timezone-naive ISO date-time is also Japan wall-clock time. Date-only
+  // values keep Date.parse's UTC-midnight meaning, which the recent-game
+  // year anchoring relies on; explicit offsets/Z are honoured as written.
+  const naiveIso = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/
+    .exec(text);
+  if (naiveIso) {
+    const [, year, month, day, hour, minute, second = '0'] = naiveIso.map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day, hour - 9, minute, second));
+    const jst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+    if (
+      jst.getUTCFullYear() !== year ||
+      jst.getUTCMonth() !== month - 1 ||
+      jst.getUTCDate() !== day ||
+      jst.getUTCHours() !== hour ||
+      jst.getUTCMinutes() !== minute ||
+      jst.getUTCSeconds() !== second
+    ) {
+      return null;
+    }
+    return date;
+  }
+
+  const time = Date.parse(text);
   return Number.isNaN(time) ? null : new Date(time);
 }
 
@@ -264,9 +330,9 @@ function youtubeItems(videos) {
   return selected.map(({ video, trusted: isTrusted }) => {
     const title = truncate(video.title, 72);
     const description = truncate(video.description, 200);
-    const label = isTrusted ? 'YouTube公式・報道系動画' : 'YouTube動画（投稿者の主張）';
+    const label = isTrusted ? 'YouTube公式・報道系候補動画' : 'YouTube動画（投稿者の主張）';
     const caution = isTrusted
-      ? '公式・報道系として選別した動画のタイトル・概要です。'
+      ? '公式・報道系候補として選別した動画のタイトル・概要です。チャンネル情報がないため、公式確認済みではありません。'
       : '動画タイトル・概要の内容は投稿者の主張であり、確認済みの事実として断定できません。';
     return {
       id: `dynamic-youtube-${stableHash(video.url || `${title}|${video.publishedAt}`)}`,
@@ -275,7 +341,7 @@ function youtubeItems(videos) {
         `【出典種別: ${label}】${caution}${formatDate(video.publishedAt)}公開のYouTube動画「${title}」が紹介されています。${description ? `概要では「${description}」と紹介されています。` : ''}`,
         MAX_TEXT_LENGTH,
       ),
-      keywords: ['YouTube', '動画', isTrusted ? '公式・報道系動画' : '最新動画', formatDate(video.publishedAt), truncate(title, 40)],
+      keywords: ['YouTube', '動画', isTrusted ? '公式・報道系候補動画' : '最新動画', formatDate(video.publishedAt), truncate(title, 40)],
       source_title: 'YouTube Updates - Shogo Fan Site',
       source_url: 'https://sho5.org/youtube.html',
     };
