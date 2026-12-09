@@ -125,7 +125,8 @@ test('API providerは404や不正応答を失敗として扱う', async () => {
 test('ページは共通CSSを使い、保存や外部依存を持たない', () => {
   assert.match(html, /<link rel="stylesheet" href="css\/site\.css">/);
   assert.match(html, /class="top-link"/);
-  assert.match(html, /<header>sho5ai<\/header>/);
+  assert.match(html, /<title>Sho5 AI<\/title>/);
+  assert.match(html, /<header>Sho5 AI<\/header>/);
   assert.match(html, /class="container"/);
   assert.match(html, /class="card chat-card"/);
   assert.doesNotMatch(html, /https?:\/\//);
