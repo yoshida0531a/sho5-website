@@ -8,6 +8,7 @@ import {
   parseChatResponse,
   safeSourceUrl,
   trimHistory,
+  trimRequestHistory,
 } from '../js/sho5ai.js';
 
 const html = readFileSync(new URL('../sho5ai.html', import.meta.url), 'utf8');
@@ -32,6 +33,42 @@ test('履歴はuser/assistantだけを直近20件に制限する', () => {
   assert.equal(trimmed.length, 20);
   assert.equal(trimmed[0].content, 'message 5');
   assert.equal(trimmed.at(-1).content, 'message 24');
+});
+
+test('送信履歴は直近4件・合計1000文字へ切り詰め、最新質問を必ず含める', () => {
+  const history = [
+    { role: 'user', content: 'あ'.repeat(400) },
+    { role: 'assistant', content: 'い'.repeat(300) },
+    { role: 'user', content: 'う'.repeat(200) },
+  ];
+  // Exactly 1,000 chars in total: everything is kept.
+  const exact = trimRequestHistory([...history, { role: 'user', content: 'え'.repeat(100) }]);
+  assert.equal(exact.length, 4);
+  assert.equal(exact.reduce((sum, m) => sum + m.content.length, 0), 1000);
+  // One char over: the oldest message is dropped.
+  const over = trimRequestHistory([...history, { role: 'user', content: 'え'.repeat(101) }]);
+  assert.equal(over.length, 3);
+  assert.equal(over[0].content, 'い'.repeat(300));
+
+  // 500-char latest question: older history is dropped from the oldest side
+  // until the total fits in 1,000 chars.
+  const trimmed = trimRequestHistory([
+    ...history,
+    { role: 'user', content: 'え'.repeat(500) },
+  ]);
+  assert.equal(trimmed.at(-1).content, 'え'.repeat(500));
+  assert.ok(trimmed.reduce((sum, m) => sum + m.content.length, 0) <= 1000);
+  assert.equal(trimmed[0].content, 'い'.repeat(300));
+
+  // More than 4 messages: only the latest 4 are sent.
+  const many = Array.from({ length: 10 }, (_, i) => ({
+    role: i % 2 ? 'assistant' : 'user',
+    content: `message ${i}`,
+  }));
+  many.push({ role: 'user', content: '最新の質問' });
+  const latest4 = trimRequestHistory(many);
+  assert.equal(latest4.length, 4);
+  assert.equal(latest4.at(-1).content, '最新の質問');
 });
 
 test('出典リンクは認証情報なしのhttpsだけを許可する', () => {

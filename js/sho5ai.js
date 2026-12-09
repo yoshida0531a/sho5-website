@@ -8,6 +8,10 @@
 
 export const MAX_INPUT_LENGTH = 500;
 export const MAX_HISTORY_MESSAGES = 20;
+// The Worker accepts only the latest 4 messages / 1,000 chars in total.
+// Display history stays at 20; only the request payload is trimmed.
+export const MAX_REQUEST_MESSAGES = 4;
+export const MAX_REQUEST_CHARS = 1000;
 export const API_TIMEOUT_MS = 30000;
 export const OFFLINE_MESSAGE = 'sho5aiは現在利用できません。時間をおいて、もう一度お試しください。';
 
@@ -27,6 +31,22 @@ export function trimHistory(messages, limit = MAX_HISTORY_MESSAGES) {
     )
     .map(message => ({ role: message.role, content: message.content }));
   return valid.slice(-limit);
+}
+
+export function trimRequestHistory(messages) {
+  const valid = trimHistory(messages);
+  const selected = [];
+  let totalChars = 0;
+  for (let index = valid.length - 1; index >= 0; index -= 1) {
+    if (selected.length >= MAX_REQUEST_MESSAGES) break;
+    const message = valid[index];
+    // Always keep the latest message (a question is at most 500 chars);
+    // drop older history first once the total would exceed the limit.
+    if (selected.length > 0 && totalChars + message.content.length > MAX_REQUEST_CHARS) break;
+    selected.unshift(message);
+    totalChars += message.content.length;
+  }
+  return selected;
 }
 
 export function safeSourceUrl(raw) {
@@ -73,7 +93,7 @@ export function createApiChatProvider({
         const response = await fetchImpl(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: trimHistory(messages) }),
+          body: JSON.stringify({ messages: trimRequestHistory(messages) }),
           credentials: 'same-origin',
           signal: controller.signal,
         });
