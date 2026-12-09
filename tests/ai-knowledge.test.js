@@ -80,7 +80,7 @@ test('出典URLはすべて許可された出典ドメインのHTTPS URLであ�
 
 test('日次生成された動的知識を含み、件数とサイズが上限内である', async () => {
   const raw = await readFile(new URL('../ai/knowledge.json', import.meta.url), 'utf8');
-  assert.ok(knowledge.items.length <= 80, 'items は80件以下であること');
+  assert.ok(knowledge.items.length <= 96, 'items は96件以下であること');
   assert.ok(Buffer.byteLength(raw, 'utf8') <= 200 * 1024, 'knowledge.json は200KiB以下であること');
   assert.ok(
     knowledge.items.some(item => item.id === 'dynamic-season-results'),
@@ -93,5 +93,10 @@ test('日次生成された動的知識を含み、件数とサイズが上限�
   assert.ok(
     knowledge.items.some(item => item.id.startsWith('dynamic-youtube-')),
     'YouTubeの動的項目を含むこと',
+  );
+  assert.equal(
+    knowledge.items.filter(item => item.id.startsWith('x-archive-')).length,
+    13,
+    'X初期アーカイブ13項目を含むこと',
   );
 });

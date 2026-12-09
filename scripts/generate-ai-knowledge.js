@@ -5,7 +5,10 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EPISODES_URL = 'https://sho5.org/podcast/episodes.json';
-const MAX_ITEMS = 80;
+// The Worker accepts at most 300 items / 256KiB. Keep the generated file
+// comfortably below both limits while leaving room for the curated X
+// archive plus the daily dynamic items.
+const MAX_ITEMS = 96;
 const MAX_BYTES = 200 * 1024;
 const MAX_TEXT_LENGTH = 400;
 
@@ -393,6 +396,7 @@ function fanReactionItems(posts, kind) {
 
 export function buildKnowledge({
   base,
+  xArchiveItems = [],
   results,
   xPosts,
   youtubeVideos,
@@ -402,11 +406,13 @@ export function buildKnowledge({
   updatedAt,
 }) {
   if (!isRecord(base) || !Array.isArray(base.items)) fail('ai/knowledge-base.json の形式が不正です');
+  if (!Array.isArray(xArchiveItems)) fail('ai/knowledge-x-archive.json の形式が不正です');
   if (!isRecord(bluesky) || !Array.isArray(bluesky.posts)) {
     fail('data/bluesky-public.json の形式が不正です');
   }
   const items = [
     ...base.items,
+    ...xArchiveItems,
     ...resultsItems(results),
     ...(preservedPodcastItems ?? podcastItems(episodes)),
     ...youtubeItems(youtubeVideos),
@@ -434,6 +440,26 @@ async function readJson(filePath, label) {
   }
 }
 
+async function readOptionalXArchive(rootDir) {
+  let archive;
+  try {
+    archive = await readJson(
+      path.join(rootDir, 'ai/knowledge-x-archive.json'),
+      'ai/knowledge-x-archive.json',
+    );
+  } catch (error) {
+    // The archive is an optional one-off initial build. Its absence is fine
+    // for fixtures/older trees, but a broken archive must not be silently
+    // dropped from the daily knowledge.
+    if (/読み込めません/.test(error.message)) return [];
+    throw error;
+  }
+  if (!isRecord(archive) || !Array.isArray(archive.items)) {
+    fail('ai/knowledge-x-archive.json の形式が不正です');
+  }
+  return archive.items;
+}
+
 async function fetchEpisodes(fetchImpl) {
   try {
     const response = await fetchImpl(EPISODES_URL, {
@@ -459,8 +485,9 @@ export async function generateKnowledge({
   fetchImpl = fetch,
   now = new Date(),
 } = {}) {
-  const [base, results, xPosts, youtubeVideos, bluesky, episodes] = await Promise.all([
+  const [base, xArchiveItems, results, xPosts, youtubeVideos, bluesky, episodes] = await Promise.all([
     readJson(path.join(rootDir, 'ai/knowledge-base.json'), 'ai/knowledge-base.json'),
+    readOptionalXArchive(rootDir),
     readJson(path.join(rootDir, 'data/results.json'), 'data/results.json'),
     readJson(path.join(rootDir, 'data/x-public.json'), 'data/x-public.json'),
     readJson(path.join(rootDir, 'data/youtube-public.json'), 'data/youtube-public.json'),
@@ -495,6 +522,7 @@ export async function generateKnowledge({
 
   const generated = buildKnowledge({
     base,
+    xArchiveItems,
     results,
     xPosts,
     youtubeVideos,

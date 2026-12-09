@@ -168,7 +168,23 @@ test('動的項目の件数上限と新しい順選択が正しい', () => {
   assert.match(byPrefix('dynamic-youtube-')[0].title, /動画12/);
   assert.match(byPrefix('dynamic-x-reaction-')[0].text, /応援投稿12/);
   assert.match(byPrefix('dynamic-bluesky-reaction-')[0].text, /Bluesky投稿12/);
-  assert.ok(knowledge.items.length <= 80);
+  assert.ok(knowledge.items.length <= 96);
+});
+
+test('X初期アーカイブは日次生成でも保持される', () => {
+  const archiveItem = {
+    id: 'x-archive-overview',
+    title: 'X投稿アーカイブの概要',
+    text: '【出典種別: Xアーカイブ概要】過去のX投稿を圧縮した初期知識です。公式投稿以外は事実として断定しません。',
+    keywords: ['Xアーカイブ', 'X投稿'],
+    source_title: 'X Updates - Shogo Fan Site',
+    source_url: 'https://sho5.org/x.html',
+  };
+  const knowledge = build({ xArchiveItems: [archiveItem] });
+  assert.deepEqual(
+    knowledge.items.find(item => item.id === 'x-archive-overview'),
+    archiveItem,
+  );
 });
 
 test('XとBlueskyはファン反応として区別される', () => {
@@ -243,12 +259,12 @@ test('重複ID、出典URL、本文長、項目数を検証する', () => {
   assert.throws(
     () => validateKnowledge({
       ...knowledge,
-      items: Array.from({ length: 81 }, (_, index) => ({
+      items: Array.from({ length: 97 }, (_, index) => ({
         ...knowledge.items[0],
         id: `item-${index}`,
       })),
     }),
-    /80 件以下/,
+    /96 件以下/,
   );
 });
 
