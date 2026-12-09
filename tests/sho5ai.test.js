@@ -144,7 +144,7 @@ test('質問例ボタンは1件で、押すとそのまま送信し会話開始�
     assert.equal(normalizeQuestion(question), question);
   }
   assert.match(html, /id="chat-suggestions" class="chat-suggestions" aria-label="質問例"/);
-  assert.match(html, /<p class="chat-suggestions-label">質問例<\/p>\s*<button class="chat-suggestion"/);
+  assert.match(html, /<p class="chat-suggestions-label">example<\/p>\s*<button class="chat-suggestion"/);
   assert.match(html, /\.chat-suggestions-label \{[^}]*color: #666;[^}]*font-size: 12px;/s);
   assert.match(html, /\.chat-suggestion \{[^}]*min-height: 44px;[^}]*background: #d7deeb;/s);
   assert.match(html, /\.chat-suggestions\[hidden\] \{ display: none; \}/);
