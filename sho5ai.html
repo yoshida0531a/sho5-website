@@ -68,6 +68,13 @@
       margin-top: 10px;
     }
     .chat-suggestions[hidden] { display: none; }
+    .chat-suggestions-label {
+      flex: 1 1 100%;
+      margin: 0 2px;
+      color: #666;
+      font-size: 12px;
+      line-height: 1.5;
+    }
     .chat-suggestion {
       flex: 1 1 100%;
       min-height: 44px;
@@ -124,6 +131,12 @@
     }
     .chat-submit:disabled,
     .chat-input:disabled { opacity: 0.55; cursor: default; }
+    .chat-privacy-note {
+      margin: 6px 2px 0;
+      color: #666;
+      font-size: 11px;
+      line-height: 1.5;
+    }
     .chat-input:focus-visible,
     .chat-submit:focus-visible,
     .chat-suggestion:focus-visible,
@@ -149,6 +162,7 @@
     <section class="card chat-card" aria-label="Sho5 AIチャット">
       <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="会話"></div>
       <div id="chat-suggestions" class="chat-suggestions" aria-label="質問例">
+        <p class="chat-suggestions-label">質問例</p>
         <button class="chat-suggestion" type="button" data-question="谷端将伍選手のプロフィールを教えて">谷端将伍選手のプロフィールを教えて</button>
       </div>
       <p id="chat-status" class="chat-status" role="status" aria-live="polite"></p>
@@ -157,6 +171,7 @@
         <textarea id="chat-input" class="chat-input" rows="1" maxlength="500" placeholder="質問を入力" autocomplete="off"></textarea>
         <button id="chat-submit" class="chat-submit" type="submit">送信</button>
       </form>
+      <p class="chat-privacy-note">入力した内容は学習に使いません</p>
     </section>
   </main>
 
