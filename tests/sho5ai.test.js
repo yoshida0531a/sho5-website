@@ -148,7 +148,7 @@ test('質問例ボタンは1件で、押すとそのまま送信し会話開始�
   assert.match(html, /\.chat-suggestions-label \{[^}]*color: #666;[^}]*font-size: 12px;/s);
   assert.match(html, /\.chat-suggestion \{[^}]*min-height: 44px;[^}]*background: #d7deeb;/s);
   assert.match(html, /\.chat-suggestions\[hidden\] \{ display: none; \}/);
-  assert.match(html, /<\/form>\s*<p class="chat-privacy-note">入力した内容は学習に使いません<\/p>/);
+  assert.match(html, /<\/form>\s*<p class="chat-privacy-note">送信した内容はAIの学習に使用しません<\/p>/);
   assert.match(html, /\.chat-privacy-note \{[^}]*color: #666;[^}]*font-size: 11px;/s);
   assert.match(script, /input\.value = button\.dataset\.question \?\? '';\s*form\.requestSubmit\(\);/);
   assert.match(script, /if \(sending\) return;\s*input\.value = button\.dataset\.question/);
