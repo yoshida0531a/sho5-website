@@ -78,3 +78,21 @@ test('出典URLはすべて sho5.org 配下のHTTPS URLである', () => {
     assert.ok(url.pathname.startsWith('/'), `${item.id}.source_url のパスが / から始まること`);
   }
 });
+
+test('日次生成された動的知識を含み、件数とサイズが上限内である', async () => {
+  const raw = await readFile(new URL('../ai/knowledge.json', import.meta.url), 'utf8');
+  assert.ok(knowledge.items.length <= 60, 'items は60件以下であること');
+  assert.ok(Buffer.byteLength(raw, 'utf8') <= 200 * 1024, 'knowledge.json は200KiB以下であること');
+  assert.ok(
+    knowledge.items.some(item => item.id === 'dynamic-season-results'),
+    'シーズン成績の動的項目を含むこと',
+  );
+  assert.ok(
+    knowledge.items.some(item => item.id.startsWith('dynamic-podcast-')),
+    'Podcastの動的項目を含むこと',
+  );
+  assert.ok(
+    knowledge.items.some(item => item.id.startsWith('dynamic-youtube-')),
+    'YouTubeの動的項目を含むこと',
+  );
+});
