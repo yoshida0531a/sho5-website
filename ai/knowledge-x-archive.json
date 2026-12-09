@@ -1,0 +1,645 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-09",
+  "source": {
+    "file": "x-data.txt",
+    "posts": 3363,
+    "period": {
+      "from": "2026-08-27",
+      "to": "2026-10-21"
+    },
+    "official_posts": 19,
+    "fan_posts": 3344,
+    "public_selected_posts": 134,
+    "judged_posts": 2669,
+    "publish_judgments": 52,
+    "reject_judgments": 2617,
+    "unjudged_posts": 694,
+    "judgment_reasons": {
+      "empty": 2,
+      "incomplete": 2,
+      "insult": 86,
+      "irrelevant": 5,
+      "mixed": 46,
+      "negated": 15,
+      "negative": 293,
+      "neutral": 1622,
+      "not_focused": 177,
+      "offtopic": 76,
+      "positive": 52,
+      "quoted": 1,
+      "report": 128,
+      "sarcasm": 11,
+      "too_short": 3,
+      "uncertain+unjudged": 150
+    },
+    "explicit_media_or_onsite_posts": 38,
+    "explicit_statement_or_interview_posts": 23,
+    "posts_with_links": 871,
+    "compression_policy": [
+      "公式投稿は事実候補、報道・記録投稿は出典種別を明記、ファン投稿は反応・意見として区別する",
+      "同一スタメンや同一グッズ案内などの重複は1件に圧縮し、訂正前投稿を除外して訂正後の投稿を採用する",
+      "単なる感想、侮辱、無関係投稿は個別知識にせず、期待と課題のテーマとして必要な範囲だけ要約する",
+      "写真・動画はテキストで確認できる説明だけを使い、媒体内容を推測しない"
+    ]
+  },
+  "items": [
+    {
+      "id": "x-archive-overview",
+      "title": "X投稿アーカイブの概要",
+      "text": "【出典種別: Xアーカイブ概要】2026年8月27日から10月21日までのX投稿3,363件を、公式投稿、報道・記録投稿、発言・記事紹介、写真・動画・現地体験、ファン反応へ分けて圧縮した初期知識です。公式投稿以外は確認済みの事実として断定しません。",
+      "keywords": [
+        "Xアーカイブ",
+        "X投稿",
+        "2026年8月",
+        "2026年9月",
+        "2026年10月",
+        "ファン反応"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-official-lineups-2026-09",
+      "title": "2026年9月の公式ファーム起用",
+      "text": "【出典種別: X公式アカウント投稿】2026年9月1日から27日の阪神公式投稿では、谷端将伍選手はファームで主に二塁手として先発し、9月17日には三塁手、打順は2番、3番、5番、7番、8番などでした。重複したスタメン投稿は1件に圧縮しています。",
+      "keywords": [
+        "公式投稿",
+        "ファーム",
+        "スタメン",
+        "打順",
+        "何番",
+        "守備位置",
+        "二塁手",
+        "三塁手",
+        "2026年9月"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-official-timely-hits-2026-09",
+      "title": "2026年9月の公式速報に残る適時打",
+      "text": "【出典種別: X公式アカウント投稿】阪神公式のファーム速報では、谷端将伍選手が2026年9月5日に先制適時二塁打、21日に適時打、23日に9回同点適時打、25日に同点適時打を記録したと伝えられました。9月5日は訂正前投稿を除外し、訂正後の投稿を採用しています。",
+      "keywords": [
+        "公式投稿",
+        "適時打",
+        "タイムリー",
+        "二塁打",
+        "ツーベース",
+        "9月5日",
+        "ロッテ戦",
+        "打撃結果",
+        "ファーム",
+        "2026年9月",
+        "同点打"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-official-talk-goods-2026",
+      "title": "公式の選手トークとバースデーグッズ案内",
+      "text": "【出典種別: X公式アカウント投稿】2026年9月21日の公式投稿では、テーマ「祖父母」のプレイヤーズトークに谷端将伍選手が登場すると案内されました。10月2日には3月17日生まれの選手を対象とするバースデーグッズ受注が案内され、重複投稿は1件に圧縮しています。",
+      "keywords": [
+        "公式投稿",
+        "プレイヤーズトーク",
+        "祖父母",
+        "バースデーグッズ",
+        "3月17日"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-late-august-2026-form",
+      "title": "2026年8月下旬の好調とファン反応",
+      "text": "【出典種別: X記録投稿・ファン反応】2026年8月28日と29日の記録投稿では、谷端将伍選手がオリックス戦で2試合続けて3安打を記録したと伝えられ、ファン投稿でも猛打賞や打撃の上向きが話題になりました。数値は投稿者の記録であり、公式成績として断定しません。",
+      "keywords": [
+        "2026年8月",
+        "猛打賞",
+        "3安打",
+        "オリックス戦",
+        "ファン反応",
+        "好調"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-early-september-2026-adjustment",
+      "title": "2026年9月上旬の立て直しをめぐる投稿",
+      "text": "【出典種別: X記録投稿・ファン反応】2026年9月上旬の投稿では、8月の打撃が7月より立て直し、二塁打などの長打も増えたという集計や見方が共有されました。9月2日には守備を評価するファン投稿もありましたが、いずれも投稿者の集計・感想です。",
+      "keywords": [
+        "2026年9月",
+        "立て直し",
+        "長打",
+        "守備",
+        "ファン反応",
+        "打撃"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-statement-draft-day",
+      "title": "ドラフト当日の発言を紹介した投稿",
+      "text": "【出典種別: X記事紹介】2026年9月6日の週刊ベースボールONLINE公式アカウント投稿は、谷端将伍選手の「ドラフト当日も『出ます』と試合に出て、3打数3安打でした」という発言を紹介しました。記事本文の裏付けまではこのX投稿だけでは確認できません。",
+      "keywords": [
+        "発言",
+        "ドラフト当日",
+        "3打数3安打",
+        "週刊ベースボール",
+        "2026年9月"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-umpire-collision-2026-09-17",
+      "title": "2026年9月17日の審判との交錯とその後",
+      "text": "【出典種別: X報道投稿】2026年9月17日のデイリースポーツ公式アカウント投稿では、ファーム広島戦で谷端将伍選手が三塁審と交錯して担架で運ばれ交代したと伝えられ、その後の投稿では平田2軍監督が異常がなく本人は歩いて帰寮したと説明したと紹介されました。",
+      "keywords": [
+        "2026年9月17日",
+        "三塁審",
+        "交錯",
+        "担架",
+        "負傷交代",
+        "デイリースポーツ"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-late-september-2026-hero",
+      "title": "2026年9月下旬の同点打とヒーロー反応",
+      "text": "【出典種別: X公式投稿・ファン反応】2026年9月23日の公式速報では代打・谷端将伍選手の9回同点適時打が伝えられ、25日にも同点適時打が記録されました。25日夜から26日未明にはヒーローインタビューを祝うファン投稿がありました。",
+      "keywords": [
+        "2026年9月",
+        "同点打",
+        "代打",
+        "ヒーローインタビュー",
+        "ファン反応"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-phoenix-league-2026-10",
+      "title": "2026年10月フェニックス・リーグの投稿",
+      "text": "【出典種別: X記録投稿・ファン反応】2026年10月のフェニックス・リーグでは、谷端将伍選手の適時打、犠飛、マルチ安打を伝える記録投稿と、打撃の継続を評価するファン反応がありました。一方で単打中心で長打が少ないという指摘もあり、数値や評価は投稿者のものです。",
+      "keywords": [
+        "フェニックス・リーグ",
+        "2026年10月",
+        "適時打",
+        "マルチ安打",
+        "長打",
+        "ファン反応"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-shortstop-trial-2026-10",
+      "title": "2026年10月の遊撃起用をめぐる投稿",
+      "text": "【出典種別: X記録投稿・ファン反応】2026年10月8日から18日のフェニックス・リーグ記録投稿では、谷端将伍選手が遊撃手として先発する試合がありました。15日には失策を伝える投稿もあり、遊撃起用の適否や二塁・三塁との比較がファンの間で議論されました。",
+      "keywords": [
+        "遊撃手",
+        "ショート",
+        "フェニックス・リーグ",
+        "2026年10月",
+        "守備",
+        "失策"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-themes-expectations-concerns",
+      "title": "X投稿に繰り返し現れた期待と課題",
+      "text": "【出典種別: Xファン反応】2026年8月から10月のファン投稿では、立石正広選手や岡城快生選手ら同期と並ぶ将来への期待、後半の打撃改善を評価する声がありました。同時に、一軍定着には長打力、守備位置、体づくり、継続した結果が必要だという課題も繰り返し語られました。",
+      "keywords": [
+        "ファン反応",
+        "期待",
+        "課題",
+        "長打力",
+        "守備位置",
+        "同期",
+        "一軍定着"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    },
+    {
+      "id": "x-archive-media-onsite-experience",
+      "title": "写真・現地体験に関するX投稿",
+      "text": "【出典種別: Xファン反応】2026年9月の投稿には、笑顔の写真への反応、SGLで谷端将伍選手からサインをもらったという現地体験、ヒーロー姿を紹介する投稿がありました。写真や動画の内容そのものはテキストデータだけでは確認できないため、投稿者の説明として扱います。",
+      "keywords": [
+        "写真",
+        "サイン",
+        "現地",
+        "SGL",
+        "ファン反応",
+        "2026年9月"
+      ],
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
+      "source_url": "https://sho5.org/x.html"
+    }
+  ],
+  "source_posts": [
+    {
+      "date": "2026-08-28",
+      "account": "kazunatumi",
+      "url": "https://x.com/kazunatumi/status/2093312030786875586",
+      "classification": "overview",
+      "used_for": [
+        "x-archive-overview",
+        "x-archive-late-august-2026-form"
+      ]
+    },
+    {
+      "date": "2026-08-29",
+      "account": "fwkv1965",
+      "url": "https://x.com/fwkv1965/status/2093674841677410315",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-late-august-2026-form"
+      ]
+    },
+    {
+      "date": "2026-08-29",
+      "account": "yoshida0531a",
+      "url": "https://x.com/yoshida0531a/status/2093656633876574434",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-late-august-2026-form"
+      ]
+    },
+    {
+      "date": "2026-08-30",
+      "account": "wNzfdceE",
+      "url": "https://x.com/wNzfdceE/status/2094054852901114327",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-late-august-2026-form"
+      ]
+    },
+    {
+      "date": "2026-08-31",
+      "account": "shin72826",
+      "url": "https://x.com/shin72826/status/2094433004835742050",
+      "classification": "fan-reaction-theme",
+      "used_for": [
+        "x-archive-themes-expectations-concerns"
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2094706410747752933",
+      "classification": "official",
+      "used_for": [
+        "x-archive-overview",
+        "x-archive-official-lineups-2026-09"
+      ]
+    },
+    {
+      "date": "2026-09-01",
+      "account": "wNzfdceE",
+      "url": "https://x.com/wNzfdceE/status/2094797991555342498",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-early-september-2026-adjustment"
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "account": "code_of_imagawa",
+      "url": "https://x.com/code_of_imagawa/status/2094896367873503310",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-early-september-2026-adjustment"
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "account": "fqkgtp75240",
+      "url": "https://x.com/fqkgtp75240/status/2095093122430841128",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-early-september-2026-adjustment"
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2095048894476673100",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-lineups-2026-09"
+      ]
+    },
+    {
+      "date": "2026-09-02",
+      "account": "maripum",
+      "url": "https://x.com/maripum/status/2095092970353803396",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-early-september-2026-adjustment"
+      ]
+    },
+    {
+      "date": "2026-09-05",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2096169664057598334",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-timely-hits-2026-09"
+      ]
+    },
+    {
+      "date": "2026-09-06",
+      "account": "BaseBallMOnline",
+      "url": "https://x.com/BaseBallMOnline/status/2096509693472751819",
+      "classification": "statement-report",
+      "used_for": [
+        "x-archive-statement-draft-day"
+      ]
+    },
+    {
+      "date": "2026-09-06",
+      "account": "yoshida0531a",
+      "url": "https://x.com/yoshida0531a/status/2096534309951688991",
+      "classification": "statement-report",
+      "used_for": [
+        "x-archive-statement-draft-day"
+      ]
+    },
+    {
+      "date": "2026-09-16",
+      "account": "Hamakyo_Ori_Ars",
+      "url": "https://x.com/Hamakyo_Ori_Ars/status/2099883355873693846",
+      "classification": "media-and-onsite-fan-reaction",
+      "used_for": [
+        "x-archive-media-onsite-experience"
+      ]
+    },
+    {
+      "date": "2026-09-17",
+      "account": "Daily_Online",
+      "url": "https://x.com/Daily_Online/status/2100569441130209307",
+      "classification": "overview",
+      "used_for": [
+        "x-archive-overview",
+        "x-archive-umpire-collision-2026-09-17"
+      ]
+    },
+    {
+      "date": "2026-09-17",
+      "account": "Daily_Online",
+      "url": "https://x.com/Daily_Online/status/2100581634508791998",
+      "classification": "media-report",
+      "used_for": [
+        "x-archive-umpire-collision-2026-09-17"
+      ]
+    },
+    {
+      "date": "2026-09-17",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2100501982004015128",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-lineups-2026-09"
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2101894519340061075",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-lineups-2026-09"
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2101907269340598360",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-timely-hits-2026-09"
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "account": "popeye0353",
+      "url": "https://x.com/popeye0353/status/2101966856810905945",
+      "classification": "media-and-onsite-fan-reaction",
+      "used_for": [
+        "x-archive-media-onsite-experience"
+      ]
+    },
+    {
+      "date": "2026-09-21",
+      "account": "TigersDreamlink",
+      "url": "https://x.com/TigersDreamlink/status/2101884125464477891",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-talk-goods-2026"
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2102257867164381460",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-lineups-2026-09"
+      ]
+    },
+    {
+      "date": "2026-09-23",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2102680610548625681",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-timely-hits-2026-09",
+        "x-archive-late-september-2026-hero"
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2103401411488919658",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-lineups-2026-09"
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2103418928047538605",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-timely-hits-2026-09",
+        "x-archive-late-september-2026-hero"
+      ]
+    },
+    {
+      "date": "2026-09-25",
+      "account": "jr_sn_0118",
+      "url": "https://x.com/jr_sn_0118/status/2103485003556675997",
+      "classification": "official-and-fan-reaction",
+      "used_for": [
+        "x-archive-late-september-2026-hero"
+      ]
+    },
+    {
+      "date": "2026-09-26",
+      "account": "tora_umechan2",
+      "url": "https://x.com/tora_umechan2/status/2103503244505055451",
+      "classification": "official-and-fan-reaction",
+      "used_for": [
+        "x-archive-late-september-2026-hero",
+        "x-archive-media-onsite-experience"
+      ]
+    },
+    {
+      "date": "2026-09-27",
+      "account": "hanshintigersjp",
+      "url": "https://x.com/hanshintigersjp/status/2104055615710769208",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-lineups-2026-09"
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "account": "0tomenakanemoto",
+      "url": "https://x.com/0tomenakanemoto/status/2104539957503381712",
+      "classification": "fan-reaction-theme",
+      "used_for": [
+        "x-archive-themes-expectations-concerns"
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "account": "65_3sho17",
+      "url": "https://x.com/65_3sho17/status/2104256343725236372",
+      "classification": "fan-reaction-theme",
+      "used_for": [
+        "x-archive-themes-expectations-concerns"
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "account": "bat_nekaserudon",
+      "url": "https://x.com/bat_nekaserudon/status/2104494984963711440",
+      "classification": "fan-reaction-theme",
+      "used_for": [
+        "x-archive-themes-expectations-concerns"
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "account": "Og0238_0521",
+      "url": "https://x.com/Og0238_0521/status/2104550183145275519",
+      "classification": "fan-reaction-theme",
+      "used_for": [
+        "x-archive-themes-expectations-concerns"
+      ]
+    },
+    {
+      "date": "2026-10-02",
+      "account": "tigersgoodsinfo",
+      "url": "https://x.com/tigersgoodsinfo/status/2105824510356472235",
+      "classification": "official",
+      "used_for": [
+        "x-archive-official-talk-goods-2026"
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "account": "east8001023",
+      "url": "https://x.com/east8001023/status/2108036861281354042",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-shortstop-trial-2026-10"
+      ]
+    },
+    {
+      "date": "2026-10-08",
+      "account": "fwkv1965",
+      "url": "https://x.com/fwkv1965/status/2108039499028857330",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-shortstop-trial-2026-10"
+      ]
+    },
+    {
+      "date": "2026-10-12",
+      "account": "shin1787523",
+      "url": "https://x.com/shin1787523/status/2109545686496948479",
+      "classification": "overview",
+      "used_for": [
+        "x-archive-overview",
+        "x-archive-phoenix-league-2026-10"
+      ]
+    },
+    {
+      "date": "2026-10-13",
+      "account": "TothinksWeb",
+      "url": "https://x.com/TothinksWeb/status/2109892049273344414",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-phoenix-league-2026-10"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "account": "Aji4e",
+      "url": "https://x.com/Aji4e/status/2110230111039750159",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-phoenix-league-2026-10"
+      ]
+    },
+    {
+      "date": "2026-10-14",
+      "account": "fwkv1965",
+      "url": "https://x.com/fwkv1965/status/2110256747348967464",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-phoenix-league-2026-10"
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "account": "fwkv1965",
+      "url": "https://x.com/fwkv1965/status/2110579955155550430",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-shortstop-trial-2026-10"
+      ]
+    },
+    {
+      "date": "2026-10-15",
+      "account": "reo_naniwa",
+      "url": "https://x.com/reo_naniwa/status/2110643631715655811",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-shortstop-trial-2026-10"
+      ]
+    },
+    {
+      "date": "2026-10-18",
+      "account": "fwkv1965",
+      "url": "https://x.com/fwkv1965/status/2111660517295313021",
+      "classification": "report-and-fan-reaction",
+      "used_for": [
+        "x-archive-shortstop-trial-2026-10"
+      ]
+    }
+  ]
+}

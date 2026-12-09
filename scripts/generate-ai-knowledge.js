@@ -5,7 +5,10 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EPISODES_URL = 'https://sho5.org/podcast/episodes.json';
-const MAX_ITEMS = 80;
+// The Worker accepts at most 300 items / 256KiB. Keep the generated file
+// comfortably below both limits while leaving room for the curated X
+// archive plus the daily dynamic items.
+const MAX_ITEMS = 96;
 const MAX_BYTES = 200 * 1024;
 const MAX_TEXT_LENGTH = 400;
 
@@ -28,6 +31,19 @@ function truncate(value, maxLength) {
   const text = cleanText(value);
   if (text.length <= maxLength) return text;
   return `${text.slice(0, Math.max(0, maxLength - 1)).trimEnd()}…`;
+}
+
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function anonymizePostText(value, identifiers = []) {
+  let text = cleanText(value).replace(/[@＠][A-Za-z0-9_.-]+/g, '');
+  for (const identifier of identifiers) {
+    const name = cleanText(identifier);
+    if (name) text = text.replace(new RegExp(escapeRegExp(name), 'gi'), '');
+  }
+  return cleanText(text);
 }
 
 function stableHash(value) {
@@ -328,8 +344,8 @@ function youtubeItems(videos) {
     ...other.slice(0, 4).map(video => ({ video, trusted: false })),
   ];
   return selected.map(({ video, trusted: isTrusted }) => {
-    const title = truncate(video.title, 72);
-    const description = truncate(video.description, 200);
+    const title = truncate(anonymizePostText(video.title), 72);
+    const description = truncate(anonymizePostText(video.description), 200);
     const label = isTrusted ? 'YouTube公式・報道系候補動画' : 'YouTube動画（投稿者の主張）';
     const caution = isTrusted
       ? '公式・報道系候補として選別した動画のタイトル・概要です。チャンネル情報がないため、公式確認済みではありません。'
@@ -357,12 +373,16 @@ function fanReactionItems(posts, kind) {
   const seen = new Set();
   for (const post of sorted) {
     if (!isRecord(post)) fail(`${label}データの形式が不正です`);
-    const text = truncate(post.text, 300);
-    if (!text) fail(`${label}データに本文がありません`);
+    if (!truncate(post.text, 300)) fail(`${label}データに本文がありません`);
+    const author = cleanText(isX ? post.userName : (post.displayName || post.handle));
+    const text = truncate(
+      anonymizePostText(post.text, [post.userName, post.displayName, post.handle]),
+      300,
+    );
+    if (!text) continue;
     const key = normalizedTitle(text);
     if (!key || seen.has(key)) continue;
     seen.add(key);
-    const author = cleanText(isX ? post.userName : (post.displayName || post.handle));
     const isTrusted = isX && TRUSTED_X_USERS.has(author.toLowerCase());
     (isTrusted ? trusted : fan).push(post);
   }
@@ -370,7 +390,10 @@ function fanReactionItems(posts, kind) {
     ? [...trusted.slice(0, 5).map(post => ({ post, trusted: true })), ...fan.slice(0, 5).map(post => ({ post, trusted: false }))]
     : fan.slice(0, 10).map(post => ({ post, trusted: false }));
   return selected.map(({ post, trusted: isTrusted }) => {
-    const text = truncate(post.text, 300);
+    const text = truncate(
+      anonymizePostText(post.text, [post.userName, post.displayName, post.handle]),
+      300,
+    );
     const author = cleanText(isX ? post.userName : (post.displayName || post.handle));
     const url = isX ? post.tweetUrl : post.postUrl;
     const sourceLabel = isTrusted ? `${label}公式アカウント投稿` : `${label}投稿（ファン反応）`;
@@ -381,7 +404,7 @@ function fanReactionItems(posts, kind) {
       id: `dynamic-${kind}-${isTrusted ? 'official' : 'reaction'}-${stableHash(url || `${post.createdAt}|${text}`)}`,
       title: isTrusted ? `${label}公式投稿 ${formatDate(post.createdAt)}` : `${label}のファン反応 ${formatDate(post.createdAt)}`,
       text: truncate(
-        `【出典種別: ${sourceLabel}】${caution}${formatDate(post.createdAt)}に${author ? `${author}さんが` : ''}「${text}」と投稿しています。`,
+        `【出典種別: ${sourceLabel}】${caution}${formatDate(post.createdAt)}に${isTrusted && author ? `${author}さんが` : ''}「${text}」と投稿しています。`,
         MAX_TEXT_LENGTH,
       ),
       keywords: [label, isTrusted ? '公式アカウント' : 'ファン反応', '投稿', '最新投稿', formatDate(post.createdAt)],
@@ -393,6 +416,7 @@ function fanReactionItems(posts, kind) {
 
 export function buildKnowledge({
   base,
+  xArchiveItems = [],
   results,
   xPosts,
   youtubeVideos,
@@ -402,11 +426,13 @@ export function buildKnowledge({
   updatedAt,
 }) {
   if (!isRecord(base) || !Array.isArray(base.items)) fail('ai/knowledge-base.json の形式が不正です');
+  if (!Array.isArray(xArchiveItems)) fail('ai/knowledge-x-archive.json の形式が不正です');
   if (!isRecord(bluesky) || !Array.isArray(bluesky.posts)) {
     fail('data/bluesky-public.json の形式が不正です');
   }
   const items = [
     ...base.items,
+    ...xArchiveItems,
     ...resultsItems(results),
     ...(preservedPodcastItems ?? podcastItems(episodes)),
     ...youtubeItems(youtubeVideos),
@@ -425,13 +451,37 @@ async function readJson(filePath, label) {
   try {
     text = await readFile(filePath, 'utf8');
   } catch (error) {
-    fail(`${label} を読み込めません: ${error.message}`);
+    const wrapped = new Error(`${label} を読み込めません: ${error.message}`);
+    wrapped.code = error.code;
+    wrapped.cause = error;
+    throw wrapped;
   }
   try {
     return JSON.parse(text);
   } catch (error) {
     fail(`${label} のJSONが壊れています: ${error.message}`);
   }
+}
+
+async function readOptionalXArchive(rootDir) {
+  let archive;
+  try {
+    archive = await readJson(
+      path.join(rootDir, 'ai/knowledge-x-archive.json'),
+      'ai/knowledge-x-archive.json',
+    );
+  } catch (error) {
+    // The archive is an optional one-off initial build. Only a genuinely
+    // absent file is fine for fixtures/older trees; permission errors,
+    // directories, broken JSON, and other I/O failures must not silently
+    // drop the archive from the daily knowledge.
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
+  if (!isRecord(archive) || !Array.isArray(archive.items)) {
+    fail('ai/knowledge-x-archive.json の形式が不正です');
+  }
+  return archive.items;
 }
 
 async function fetchEpisodes(fetchImpl) {
@@ -459,8 +509,9 @@ export async function generateKnowledge({
   fetchImpl = fetch,
   now = new Date(),
 } = {}) {
-  const [base, results, xPosts, youtubeVideos, bluesky, episodes] = await Promise.all([
+  const [base, xArchiveItems, results, xPosts, youtubeVideos, bluesky, episodes] = await Promise.all([
     readJson(path.join(rootDir, 'ai/knowledge-base.json'), 'ai/knowledge-base.json'),
+    readOptionalXArchive(rootDir),
     readJson(path.join(rootDir, 'data/results.json'), 'data/results.json'),
     readJson(path.join(rootDir, 'data/x-public.json'), 'data/x-public.json'),
     readJson(path.join(rootDir, 'data/youtube-public.json'), 'data/youtube-public.json'),
@@ -473,7 +524,7 @@ export async function generateKnowledge({
   try {
     existing = await readJson(outputPath, 'ai/knowledge.json');
   } catch (error) {
-    if (!/読み込めません/.test(error.message)) throw error;
+    if (error.code !== 'ENOENT') throw error;
   }
 
   // If the Podcast feed cannot be fetched, keep the Podcast items from the
@@ -495,6 +546,7 @@ export async function generateKnowledge({
 
   const generated = buildKnowledge({
     base,
+    xArchiveItems,
     results,
     xPosts,
     youtubeVideos,

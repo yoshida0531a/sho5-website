@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, stat, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
@@ -168,7 +168,23 @@ test('動的項目の件数上限と新しい順選択が正しい', () => {
   assert.match(byPrefix('dynamic-youtube-')[0].title, /動画12/);
   assert.match(byPrefix('dynamic-x-reaction-')[0].text, /応援投稿12/);
   assert.match(byPrefix('dynamic-bluesky-reaction-')[0].text, /Bluesky投稿12/);
-  assert.ok(knowledge.items.length <= 80);
+  assert.ok(knowledge.items.length <= 96);
+});
+
+test('X初期アーカイブは日次生成でも保持される', () => {
+  const archiveItem = {
+    id: 'x-archive-overview',
+    title: 'X投稿アーカイブの概要',
+    text: '【出典種別: Xアーカイブ概要】過去のX投稿を圧縮した初期知識です。公式投稿以外は事実として断定しません。',
+    keywords: ['Xアーカイブ', 'X投稿'],
+    source_title: 'X Updates - Shogo Fan Site',
+    source_url: 'https://sho5.org/x.html',
+  };
+  const knowledge = build({ xArchiveItems: [archiveItem] });
+  assert.deepEqual(
+    knowledge.items.find(item => item.id === 'x-archive-overview'),
+    archiveItem,
+  );
 });
 
 test('XとBlueskyはファン反応として区別される', () => {
@@ -182,6 +198,37 @@ test('XとBlueskyはファン反応として区別される', () => {
     assert.match(item.text, /出典種別: YouTube動画（投稿者の主張）/);
     assert.match(item.text, /確認済みの事実として断定できません/);
   }
+});
+
+test('日次ファン反応から投稿者名とメンションを除く', () => {
+  const knowledge = build({
+    xPosts: [{
+      text: '@mentioned_account secret_fan 谷端選手への応援です。＠another_account',
+      userName: 'secret_fan',
+      tweetUrl: 'https://x.com/secret_fan/status/1',
+      createdAt: 'December 12, 2026 at 10:00AM',
+    }],
+    bluesky: {
+      fetchedAt: '2026-12-08T00:00:00.000Z',
+      posts: [{
+        text: '@mentioned.example secret-name 谷端選手への応援です。',
+        handle: 'secret.example',
+        displayName: 'secret-name',
+        postUrl: 'https://bsky.app/profile/secret.example/post/1',
+        createdAt: '2026-12-12T10:00:00.000Z',
+      }],
+    },
+  });
+  const reactions = knowledge.items.filter(item => item.id.includes('-reaction-'));
+  assert.equal(reactions.length, 2);
+  for (const item of reactions) {
+    assert.doesNotMatch(item.text, /secret_fan|secret-name|secret\.example|mentioned|another_account|[@＠]/);
+    assert.match(item.text, /谷端選手への応援です/);
+  }
+  assert.equal(
+    reactions.find(item => item.id.startsWith('dynamic-x-')).source_url,
+    'https://sho5.org/x.html',
+  );
 });
 
 test('公式・報道系候補YouTubeと公式Xを優先し、釣りタイトルと重複を除く', () => {
@@ -233,6 +280,22 @@ test('重複ID、出典URL、本文長、項目数を検証する', () => {
     }),
     /許可された出典ドメイン/,
   );
+  for (const source_url of [
+    'https://x.com/example/status/1',
+    'https://sho5.org.evil.example/',
+    'https://user:pass@sho5.org/',
+    'https://sho5.org:8443/',
+    'https://sho5.org/#section',
+  ]) {
+    assert.throws(
+      () => validateKnowledge({
+        ...knowledge,
+        items: [{ ...knowledge.items[0], source_url }],
+      }),
+      /許可された出典ドメイン/,
+      source_url,
+    );
+  }
   assert.throws(
     () => validateKnowledge({
       ...knowledge,
@@ -243,12 +306,12 @@ test('重複ID、出典URL、本文長、項目数を検証する', () => {
   assert.throws(
     () => validateKnowledge({
       ...knowledge,
-      items: Array.from({ length: 81 }, (_, index) => ({
+      items: Array.from({ length: 97 }, (_, index) => ({
         ...knowledge.items[0],
         id: `item-${index}`,
       })),
     }),
-    /80 件以下/,
+    /96 件以下/,
   );
 });
 
@@ -352,4 +415,51 @@ test('Podcast取得失敗時、既存knowledge.jsonが壊れていれば上書�
     /JSONが壊れています/,
   );
   assert.equal(await readFile(path.join(rootDir, 'ai/knowledge.json'), 'utf8'), '{broken');
+});
+
+test('既存knowledge.jsonの読み取り異常を欠損と誤認して上書きしない', async () => {
+  const rootDir = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-existing-unreadable-'));
+  await writeFixture(rootDir);
+  const outputPath = path.join(rootDir, 'ai/knowledge.json');
+  // A directory at the output path produces EISDIR on read. It must not be
+  // treated like ENOENT and replaced by a newly generated file.
+  await mkdir(outputPath);
+
+  await assert.rejects(
+    generateKnowledge({
+      rootDir,
+      fetchImpl: async () => ({ ok: true, json: async () => episodes }),
+      now: new Date('2026-12-09T00:00:00.000Z'),
+    }),
+    /ai\/knowledge\.json を読み込めません/,
+  );
+  assert.equal((await stat(outputPath)).isDirectory(), true);
+});
+
+test('Xアーカイブ欠損だけを任意とし、破損・読み取り不能では失敗する', async () => {
+  const fetchImpl = async () => ({ ok: true, json: async () => episodes });
+  const now = new Date('2026-12-09T00:00:00.000Z');
+
+  const missingRoot = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-archive-missing-'));
+  await writeFixture(missingRoot);
+  const missing = await generateKnowledge({ rootDir: missingRoot, fetchImpl, now });
+  assert.equal(missing.knowledge.items.some(item => item.id.startsWith('x-archive-')), false);
+
+  const brokenRoot = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-archive-broken-'));
+  await writeFixture(brokenRoot);
+  await writeFile(path.join(brokenRoot, 'ai/knowledge-x-archive.json'), '{broken');
+  await assert.rejects(
+    generateKnowledge({ rootDir: brokenRoot, fetchImpl, now }),
+    /knowledge-x-archive\.json のJSONが壊れています/,
+  );
+
+  const unreadableRoot = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-archive-unreadable-'));
+  await writeFixture(unreadableRoot);
+  // A directory at the archive path produces EISDIR, standing in for
+  // permission/configuration errors that must not be treated as absence.
+  await mkdir(path.join(unreadableRoot, 'ai/knowledge-x-archive.json'));
+  await assert.rejects(
+    generateKnowledge({ rootDir: unreadableRoot, fetchImpl, now }),
+    /knowledge-x-archive\.json を読み込めません/,
+  );
 });
