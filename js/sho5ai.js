@@ -13,7 +13,7 @@ export const MAX_HISTORY_MESSAGES = 20;
 export const MAX_REQUEST_MESSAGES = 4;
 export const MAX_REQUEST_CHARS = 1000;
 export const API_TIMEOUT_MS = 30000;
-export const OFFLINE_MESSAGE = 'sho5aiは現在利用できません。時間をおいて、もう一度お試しください。';
+export const OFFLINE_MESSAGE = 'Sho5 AIは現在利用できません。時間をおいて、もう一度お試しください。';
 
 export function normalizeQuestion(value) {
   const question = String(value ?? '').trim();

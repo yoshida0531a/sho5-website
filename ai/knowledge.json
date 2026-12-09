@@ -183,7 +183,7 @@
     {
       "id": "site-overview",
       "title": "Sho5 Fan Siteの概要",
-      "text": "Sho5 Fan Siteは、谷端将伍を応援するファンサイトです。トップページからX Post、Bluesky、Youtube、Radio、Sho5 Meter、Results、sho5ai、Photo Galleryなどのページへ移動できます。",
+      "text": "Sho5 Fan Siteは、谷端将伍を応援するファンサイトです。トップページからSho5 AI、Results、Schedule、Photo Gallery、Radio、Sho5 Meter、X Post、Youtube、Blueskyなどのページへ移動できます。",
       "keywords": [
         "Sho5 Fan Site",
         "ファンサイト",
@@ -197,7 +197,7 @@
     {
       "id": "site-top-links",
       "title": "トップページのリンク",
-      "text": "トップページには、sho5ai、LINE Official、Scheduleへのリンクもあります。サイト内の主要ページとあわせて、トップページが案内の入口になっています。",
+      "text": "トップページの最上位にはSho5 AIへのリンクがあり、LINE Official、Scheduleへのリンクもあります。サイト内の主要ページとあわせて、トップページが案内の入口になっています。",
       "keywords": [
         "sho5ai",
         "LINE Official",
@@ -354,8 +354,8 @@
     },
     {
       "id": "sho5ai-page",
-      "title": "sho5aiページ",
-      "text": "sho5aiは、谷端将伍選手とsho5.org掲載情報について質問できるチャットです。トップページのsho5aiリンクから開けます。回答には根拠となった出典が表示されます。",
+      "title": "Sho5 AIページ",
+      "text": "Sho5 AIは、谷端将伍選手とsho5.org掲載情報について質問できるチャットです。トップページのSho5 AIリンクから開けます。回答には根拠となった出典が表示されます。",
       "keywords": [
         "sho5ai",
         "チャット",
@@ -363,7 +363,7 @@
         "AI",
         "トップページ"
       ],
-      "source_title": "sho5ai",
+      "source_title": "Sho5 AI",
       "source_url": "https://sho5.org/sho5ai.html"
     },
     {
