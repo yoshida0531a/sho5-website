@@ -140,12 +140,21 @@ export function initSho5aiChat({ provider = createApiChatProvider() } = {}) {
   const input = document.getElementById('chat-input');
   const submit = document.getElementById('chat-submit');
   const messagesEl = document.getElementById('chat-messages');
+  const suggestionsEl = document.getElementById('chat-suggestions');
   const statusEl = document.getElementById('chat-status');
   if (!form || !input || !submit || !messagesEl || !statusEl) return;
 
   // Conversation history lives only in this in-memory array.
   let history = [];
   let sending = false;
+
+  for (const button of suggestionsEl?.querySelectorAll('.chat-suggestion') ?? []) {
+    button.addEventListener('click', () => {
+      if (sending) return;
+      input.value = button.dataset.question ?? '';
+      form.requestSubmit();
+    });
+  }
 
   input.addEventListener('keydown', event => {
     if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) return;
@@ -167,6 +176,12 @@ export function initSho5aiChat({ provider = createApiChatProvider() } = {}) {
     sending = true;
     input.disabled = true;
     submit.disabled = true;
+    if (suggestionsEl) {
+      for (const button of suggestionsEl.querySelectorAll('.chat-suggestion')) {
+        button.disabled = true;
+      }
+      suggestionsEl.hidden = true;
+    }
     statusEl.textContent = '送信中…';
     appendMessage(messagesEl, 'user', question);
     input.value = '';

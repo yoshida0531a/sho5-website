@@ -61,6 +61,28 @@
       line-height: 1.6;
     }
     .chat-sources a { color: #0057cc; }
+    .chat-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chat-suggestions[hidden] { display: none; }
+    .chat-suggestion {
+      flex: 1 1 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: #d7deeb;
+      color: #111;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+    .chat-suggestion:disabled { opacity: 0.55; cursor: default; }
     .chat-status {
       min-height: 22px;
       margin: 10px 2px 0;
@@ -104,6 +126,7 @@
     .chat-input:disabled { opacity: 0.55; cursor: default; }
     .chat-input:focus-visible,
     .chat-submit:focus-visible,
+    .chat-suggestion:focus-visible,
     .top-link:focus-visible {
       outline: 2px solid #0057cc;
       outline-offset: 2px;
@@ -125,6 +148,11 @@
   <main class="container">
     <section class="card chat-card" aria-label="Sho5 AIチャット">
       <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="会話"></div>
+      <div id="chat-suggestions" class="chat-suggestions" aria-label="質問例">
+        <button class="chat-suggestion" type="button" data-question="谷端将伍選手のプロフィールを教えて">谷端将伍選手のプロフィールを教えて</button>
+        <button class="chat-suggestion" type="button" data-question="今シーズンのファーム成績を教えて">今シーズンのファーム成績を教えて</button>
+        <button class="chat-suggestion" type="button" data-question="Xの投稿では、ファンはどんな点に期待していますか？">Xの投稿では、ファンはどんな点に期待していますか？</button>
+      </div>
       <p id="chat-status" class="chat-status" role="status" aria-live="polite"></p>
       <form id="chat-form" class="chat-form">
         <label class="visually-hidden" for="chat-input">質問</label>
