@@ -431,7 +431,10 @@ async function readJson(filePath, label) {
   try {
     text = await readFile(filePath, 'utf8');
   } catch (error) {
-    fail(`${label} を読み込めません: ${error.message}`);
+    const wrapped = new Error(`${label} を読み込めません: ${error.message}`);
+    wrapped.code = error.code;
+    wrapped.cause = error;
+    throw wrapped;
   }
   try {
     return JSON.parse(text);
@@ -448,10 +451,11 @@ async function readOptionalXArchive(rootDir) {
       'ai/knowledge-x-archive.json',
     );
   } catch (error) {
-    // The archive is an optional one-off initial build. Its absence is fine
-    // for fixtures/older trees, but a broken archive must not be silently
-    // dropped from the daily knowledge.
-    if (/読み込めません/.test(error.message)) return [];
+    // The archive is an optional one-off initial build. Only a genuinely
+    // absent file is fine for fixtures/older trees; permission errors,
+    // directories, broken JSON, and other I/O failures must not silently
+    // drop the archive from the daily knowledge.
+    if (error.code === 'ENOENT') return [];
     throw error;
   }
   if (!isRecord(archive) || !Array.isArray(archive.items)) {
@@ -500,7 +504,7 @@ export async function generateKnowledge({
   try {
     existing = await readJson(outputPath, 'ai/knowledge.json');
   } catch (error) {
-    if (!/読み込めません/.test(error.message)) throw error;
+    if (error.code !== 'ENOENT') throw error;
   }
 
   // If the Podcast feed cannot be fetched, keep the Podcast items from the

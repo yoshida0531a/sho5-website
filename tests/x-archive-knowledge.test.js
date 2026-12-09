@@ -3,6 +3,7 @@ import { readFile} from 'node:fs/promises';
 import test from 'node:test';
 
 import {
+assertInitialXArchiveSnapshot,
 buildXArchiveKnowledge,
 classifyXPosts,
 } from '../scripts/build-x-archive-knowledge.js';
@@ -55,7 +56,7 @@ assert.deepEqual(archive.source.period, { from: '2026-08-27', to: '2026-10-21'})
 assert.equal(archive.source.official_posts, 19);
 assert.equal(archive.source.public_selected_posts, 134);
 assert.equal(archive.items.length, 13);
-assert.ok(archive.source_posts.length >= 40);
+assert.equal(archive.source_posts.length, 43);
 for (const item of archive.items) {
 assert.match(item.text, /出典種別:/);
 assert.equal(item.source_url, 'https://sho5.org/x.html');
@@ -64,5 +65,56 @@ for (const source of archive.source_posts) {
 assert.match(source.date, /^\d{4}-\d{2}-\d{2}$/);
 assert.match(source.url, /^https:\/\/x\.com\/[^/]+\/status\/\d+$/);
 assert.ok(source.used_for.length > 0);
+}
+});
+
+test('初期スナップショットと件数・期間が異なる入力では再生成を失敗させる', () => {
+assert.doesNotThrow(() => assertInitialXArchiveSnapshot({
+posts: 3363,
+period: { from: '2026-08-27', to: '2026-10-21'},
+}));
+assert.throws(
+() => assertInitialXArchiveSnapshot({
+posts: 3364,
+period: { from: '2026-08-27', to: '2026-10-22'},
+}),
+/初期スナップショットと異なります.*手作業キュレーションを更新/,
+);
+assert.throws(
+() => assertInitialXArchiveSnapshot({
+posts: 3363,
+period: { from: '2026-08-26', to: '2026-10-21'},
+}),
+/初期スナップショットと異なります/,
+);
+});
+
+test('検索語、訂正表現、体づくりの代表出典、投稿者保護の出典方針を保持する', async () => {
+const archive = JSON.parse(
+await readFile(new URL('../ai/knowledge-x-archive.json', import.meta.url), 'utf8'),
+);
+const byId = new Map(archive.items.map(item => [item.id, item]));
+const lineups = byId.get('x-archive-official-lineups-2026-09');
+for (const keyword of ['打順', '何番', '守備位置']) {
+assert.ok(lineups.keywords.includes(keyword), keyword);
+}
+const timely = byId.get('x-archive-official-timely-hits-2026-09');
+for (const keyword of ['二塁打', 'ツーベース', '9月5日', 'ロッテ戦', '打撃結果']) {
+assert.ok(timely.keywords.includes(keyword), keyword);
+}
+assert.match(timely.text, /訂正前投稿を除外し、訂正後の投稿を採用/);
+assert.doesNotMatch(timely.text, /訂正前投稿は重複/);
+
+const bodyBuilding = archive.source_posts.find(
+source => source.url.endsWith('/status/2104550183145275519'),
+);
+assert.ok(bodyBuilding);
+assert.equal(bodyBuilding.date, '2026-09-28');
+assert.deepEqual(bodyBuilding.used_for, ['x-archive-themes-expectations-concerns']);
+
+for (const item of archive.items) {
+assert.equal(item.source_url, 'https://sho5.org/x.html');
+assert.match(item.source_title, /投稿者保護のため個別投稿リンクなし/);
+assert.doesNotMatch(item.source_url, /x\.com/);
 }
 });

@@ -38,7 +38,7 @@
     "posts_with_links": 871,
     "compression_policy": [
       "公式投稿は事実候補、報道・記録投稿は出典種別を明記、ファン投稿は反応・意見として区別する",
-      "同一スタメン、訂正前投稿、同一グッズ案内などの重複は1件に圧縮する",
+      "同一スタメンや同一グッズ案内などの重複は1件に圧縮し、訂正前投稿を除外して訂正後の投稿を採用する",
       "単なる感想、侮辱、無関係投稿は個別知識にせず、期待と課題のテーマとして必要な範囲だけ要約する",
       "写真・動画はテキストで確認できる説明だけを使い、媒体内容を推測しない"
     ]
@@ -56,7 +56,7 @@
         "2026年10月",
         "ファン反応"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -67,26 +67,34 @@
         "公式投稿",
         "ファーム",
         "スタメン",
+        "打順",
+        "何番",
+        "守備位置",
         "二塁手",
         "三塁手",
         "2026年9月"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
       "id": "x-archive-official-timely-hits-2026-09",
       "title": "2026年9月の公式速報に残る適時打",
-      "text": "【出典種別: X公式アカウント投稿】阪神公式のファーム速報では、谷端将伍選手が2026年9月5日に先制適時二塁打、21日に適時打、23日に9回同点適時打、25日に同点適時打を記録したと伝えられました。9月5日の訂正前投稿は重複として除いています。",
+      "text": "【出典種別: X公式アカウント投稿】阪神公式のファーム速報では、谷端将伍選手が2026年9月5日に先制適時二塁打、21日に適時打、23日に9回同点適時打、25日に同点適時打を記録したと伝えられました。9月5日は訂正前投稿を除外し、訂正後の投稿を採用しています。",
       "keywords": [
         "公式投稿",
         "適時打",
         "タイムリー",
+        "二塁打",
+        "ツーベース",
+        "9月5日",
+        "ロッテ戦",
+        "打撃結果",
         "ファーム",
         "2026年9月",
         "同点打"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -100,7 +108,7 @@
         "バースデーグッズ",
         "3月17日"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -115,7 +123,7 @@
         "ファン反応",
         "好調"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -130,7 +138,7 @@
         "ファン反応",
         "打撃"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -144,7 +152,7 @@
         "週刊ベースボール",
         "2026年9月"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -159,7 +167,7 @@
         "負傷交代",
         "デイリースポーツ"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -173,7 +181,7 @@
         "ヒーローインタビュー",
         "ファン反応"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -188,7 +196,7 @@
         "長打",
         "ファン反応"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -203,7 +211,7 @@
         "守備",
         "失策"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -219,7 +227,7 @@
         "同期",
         "一軍定着"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     },
     {
@@ -234,7 +242,7 @@
         "ファン反応",
         "2026年9月"
       ],
-      "source_title": "X Updates - Shogo Fan Site",
+      "source_title": "X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）",
       "source_url": "https://sho5.org/x.html"
     }
   ],
@@ -519,6 +527,15 @@
       "date": "2026-09-28",
       "account": "bat_nekaserudon",
       "url": "https://x.com/bat_nekaserudon/status/2104494984963711440",
+      "classification": "fan-reaction-theme",
+      "used_for": [
+        "x-archive-themes-expectations-concerns"
+      ]
+    },
+    {
+      "date": "2026-09-28",
+      "account": "Og0238_0521",
+      "url": "https://x.com/Og0238_0521/status/2104550183145275519",
       "classification": "fan-reaction-theme",
       "used_for": [
         "x-archive-themes-expectations-concerns"

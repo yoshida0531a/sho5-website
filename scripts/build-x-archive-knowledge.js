@@ -10,7 +10,11 @@ const OFFICIAL_X_USERS = new Set([
 'tigers_women', 'tigersgoodsinfo', 'npb', 'npb_bbpromotion',
 ]);
 const SOURCE_URL = 'https://sho5.org/x.html';
-const SOURCE_TITLE = 'X Updates - Shogo Fan Site';
+const SOURCE_TITLE = 'X Updates - Shogo Fan Site（投稿者保護のため個別投稿リンクなし）';
+const INITIAL_SNAPSHOT = {
+  posts: 3363,
+  period: { from: '2026-08-27', to: '2026-10-21' },
+};
 const CLASSIFICATION_LABELS = {
   overview: 'Xアーカイブ概要',
   'official-fact-candidate': 'X公式アカウント投稿',
@@ -41,15 +45,15 @@ evidence: ['2094706410747752933', '2093312030786875586', '2100569441130209307', 
 id: 'x-archive-official-lineups-2026-09',
 title: '2026年9月の公式ファーム起用',
 text: '2026年9月1日から27日の阪神公式投稿では、谷端将伍選手はファームで主に二塁手として先発し、9月17日には三塁手、打順は2番、3番、5番、7番、8番などでした。重複したスタメン投稿は1件に圧縮しています。',
-keywords: ['公式投稿', 'ファーム', 'スタメン', '二塁手', '三塁手', '2026年9月'],
+keywords: ['公式投稿', 'ファーム', 'スタメン', '打順', '何番', '守備位置', '二塁手', '三塁手', '2026年9月'],
 classification: 'official-fact-candidate',
 evidence: ['2094706410747752933', '2095048894476673100', '2100501982004015128', '2101894519340061075', '2102257867164381460', '2103401411488919658', '2104055615710769208'],
 },
 {
 id: 'x-archive-official-timely-hits-2026-09',
 title: '2026年9月の公式速報に残る適時打',
-text: '阪神公式のファーム速報では、谷端将伍選手が2026年9月5日に先制適時二塁打、21日に適時打、23日に9回同点適時打、25日に同点適時打を記録したと伝えられました。9月5日の訂正前投稿は重複として除いています。',
-keywords: ['公式投稿', '適時打', 'タイムリー', 'ファーム', '2026年9月', '同点打'],
+text: '阪神公式のファーム速報では、谷端将伍選手が2026年9月5日に先制適時二塁打、21日に適時打、23日に9回同点適時打、25日に同点適時打を記録したと伝えられました。9月5日は訂正前投稿を除外し、訂正後の投稿を採用しています。',
+keywords: ['公式投稿', '適時打', 'タイムリー', '二塁打', 'ツーベース', '9月5日', 'ロッテ戦', '打撃結果', 'ファーム', '2026年9月', '同点打'],
 classification: 'official-fact-candidate',
 evidence: ['2096169664057598334', '2101907269340598360', '2102680610548625681', '2103418928047538605'],
 },
@@ -123,7 +127,7 @@ title: 'X投稿に繰り返し現れた期待と課題',
 text: '2026年8月から10月のファン投稿では、立石正広選手や岡城快生選手ら同期と並ぶ将来への期待、後半の打撃改善を評価する声がありました。同時に、一軍定着には長打力、守備位置、体づくり、継続した結果が必要だという課題も繰り返し語られました。',
 keywords: ['ファン反応', '期待', '課題', '長打力', '守備位置', '同期', '一軍定着'],
 classification: 'fan-reaction-theme',
-evidence: ['2094433004835742050', '2104256343725236372', '2104494984963711440', '2110332739140649424'],
+evidence: ['2094433004835742050', '2104256343725236372', '2104494984963711440', '2104550183145275519', '2110332739140649424'],
 },
 {
 id: 'x-archive-media-onsite-experience',
@@ -202,6 +206,19 @@ posts_with_links: explicit(['https://t.co/']),
 };
 }
 
+export function assertInitialXArchiveSnapshot(summary) {
+if (
+summary.posts!== INITIAL_SNAPSHOT.posts ||
+summary.period.from!== INITIAL_SNAPSHOT.period.from ||
+summary.period.to!== INITIAL_SNAPSHOT.period.to
+) {
+fail(
+`X初期アーカイブの対象が初期スナップショットと異なります（${summary.posts}件、${summary.period.from}〜${summary.period.to}）。` +
+'手作業キュレーションを更新してから再生成してください',
+);
+}
+}
+
 export function buildXArchiveKnowledge(posts, judgments, publicPosts) {
 const summary = classifyXPosts(posts, judgments, publicPosts);
 const byId = new Map(posts.map(post => [postId(post), post]));
@@ -236,15 +253,19 @@ source_url: SOURCE_URL,
 };
 });
 
+assertInitialXArchiveSnapshot(summary);
+
 return {
 version: 1,
+// Date this one-off initial snapshot was curated. The guard above keeps
+// it from being regenerated against a different post population.
 generated_at: '2026-12-09',
 source: {
 file: 'x-data.txt',
 ...summary,
 compression_policy: [
 '公式投稿は事実候補、報道・記録投稿は出典種別を明記、ファン投稿は反応・意見として区別する',
-'同一スタメン、訂正前投稿、同一グッズ案内などの重複は1件に圧縮する',
+'同一スタメンや同一グッズ案内などの重複は1件に圧縮し、訂正前投稿を除外して訂正後の投稿を採用する',
 '単なる感想、侮辱、無関係投稿は個別知識にせず、期待と課題のテーマとして必要な範囲だけ要約する',
 '写真・動画はテキストで確認できる説明だけを使い、媒体内容を推測しない',
 ],

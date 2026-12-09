@@ -249,6 +249,22 @@ test('重複ID、出典URL、本文長、項目数を検証する', () => {
     }),
     /許可された出典ドメイン/,
   );
+  for (const source_url of [
+    'https://x.com/example/status/1',
+    'https://sho5.org.evil.example/',
+    'https://user:pass@sho5.org/',
+    'https://sho5.org:8443/',
+    'https://sho5.org/#section',
+  ]) {
+    assert.throws(
+      () => validateKnowledge({
+        ...knowledge,
+        items: [{ ...knowledge.items[0], source_url }],
+      }),
+      /許可された出典ドメイン/,
+      source_url,
+    );
+  }
   assert.throws(
     () => validateKnowledge({
       ...knowledge,
@@ -368,4 +384,32 @@ test('Podcast取得失敗時、既存knowledge.jsonが壊れていれば上書�
     /JSONが壊れています/,
   );
   assert.equal(await readFile(path.join(rootDir, 'ai/knowledge.json'), 'utf8'), '{broken');
+});
+
+test('Xアーカイブ欠損だけを任意とし、破損・読み取り不能では失敗する', async () => {
+  const fetchImpl = async () => ({ ok: true, json: async () => episodes });
+  const now = new Date('2026-12-09T00:00:00.000Z');
+
+  const missingRoot = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-archive-missing-'));
+  await writeFixture(missingRoot);
+  const missing = await generateKnowledge({ rootDir: missingRoot, fetchImpl, now });
+  assert.equal(missing.knowledge.items.some(item => item.id.startsWith('x-archive-')), false);
+
+  const brokenRoot = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-archive-broken-'));
+  await writeFixture(brokenRoot);
+  await writeFile(path.join(brokenRoot, 'ai/knowledge-x-archive.json'), '{broken');
+  await assert.rejects(
+    generateKnowledge({ rootDir: brokenRoot, fetchImpl, now }),
+    /knowledge-x-archive\.json のJSONが壊れています/,
+  );
+
+  const unreadableRoot = await mkdtemp(path.join(os.tmpdir(), 'sho5ai-archive-unreadable-'));
+  await writeFixture(unreadableRoot);
+  // A directory at the archive path produces EISDIR, standing in for
+  // permission/configuration errors that must not be treated as absence.
+  await mkdir(path.join(unreadableRoot, 'ai/knowledge-x-archive.json'));
+  await assert.rejects(
+    generateKnowledge({ rootDir: unreadableRoot, fetchImpl, now }),
+    /knowledge-x-archive\.json を読み込めません/,
+  );
 });
