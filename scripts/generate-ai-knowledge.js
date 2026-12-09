@@ -231,51 +231,98 @@ function podcastItems(episodes) {
     });
 }
 
+const CLICKBAIT_PATTERN = /衝撃|速報|劇的|騒然|激震|悲劇|異変|判明|独占|考察|ネットの反応|完全敗北|とんでもない|まさか|緊急事態|歴史的|スター激突|状況一変|逆転判明|激突|ヤバ|直撃|騒ぎ|交錯|担架|倒れた|東京谷端/;
+const TRUSTED_YOUTUBE_PATTERN = /ABCテレビ公式チャンネル|虎バン|阪神タイガース公式|公式チャンネル|【ハイライト】|インタビュー|登場曲|フレッシュオールスター/;
+const TRUSTED_X_USERS = new Set([
+  'tigersdreamlink', 'hanshintigersjp', 'monthlytigers', 'toraco_tigers',
+  'tigers_women', 'tigersgoodsinfo', 'npb', 'npb_bbpromotion',
+]);
+
+function normalizedTitle(title) {
+  return cleanText(title).toLowerCase().replace(/[#＃][^\s]+/g, '').replace(/[\s\p{P}\p{S}]+/gu, '');
+}
+
 function youtubeItems(videos) {
-  return newestFirst(requireArray(videos, 'data/youtube-public.json'), video => video?.publishedAt)
-    .slice(0, 10)
-    .map(video => {
-      if (!isRecord(video)) fail('YouTubeデータの形式が不正です');
-      const title = truncate(video.title, 72);
-      const description = truncate(video.description, 200);
-      if (!title) fail('YouTubeデータにタイトルがありません');
-      return {
-        id: `dynamic-youtube-${stableHash(video.url || `${title}|${video.publishedAt}`)}`,
-        title: truncate(`YouTube動画: ${title}`, 80),
-        text: truncate(
-          `【出典種別: YouTube動画（投稿者の主張）】動画タイトル・概要の内容は投稿者の主張であり、確認済みの事実として断定できません。${formatDate(video.publishedAt)}公開のYouTube動画「${title}」が紹介されています。${description ? `概要では「${description}」と紹介されています。` : ''}`,
-          MAX_TEXT_LENGTH,
-        ),
-        keywords: ['YouTube', '動画', '最新動画', formatDate(video.publishedAt), truncate(title, 40)],
-        source_title: 'YouTube Updates - Shogo Fan Site',
-        source_url: 'https://sho5.org/youtube.html',
-      };
-    });
+  const sorted = newestFirst(requireArray(videos, 'data/youtube-public.json'), video => video?.publishedAt);
+  const seen = new Set();
+  const trusted = [];
+  const other = [];
+  for (const video of sorted) {
+    if (!isRecord(video)) fail('YouTubeデータの形式が不正です');
+    const title = truncate(video.title, 72);
+    if (!title) fail('YouTubeデータにタイトルがありません');
+    const key = normalizedTitle(title);
+    if (!key || seen.has(key) || !title.includes('谷端') || CLICKBAIT_PATTERN.test(title)) continue;
+    seen.add(key);
+    const haystack = `${title} ${cleanText(video.channel)} ${cleanText(video.description)}`;
+    (TRUSTED_YOUTUBE_PATTERN.test(haystack) ? trusted : other).push(video);
+  }
+  const selected = [
+    ...trusted.slice(0, 8).map(video => ({ video, trusted: true })),
+    ...other.slice(0, 4).map(video => ({ video, trusted: false })),
+  ];
+  return selected.map(({ video, trusted: isTrusted }) => {
+    const title = truncate(video.title, 72);
+    const description = truncate(video.description, 200);
+    const label = isTrusted ? 'YouTube公式・報道系動画' : 'YouTube動画（投稿者の主張）';
+    const caution = isTrusted
+      ? '公式・報道系として選別した動画のタイトル・概要です。'
+      : '動画タイトル・概要の内容は投稿者の主張であり、確認済みの事実として断定できません。';
+    return {
+      id: `dynamic-youtube-${stableHash(video.url || `${title}|${video.publishedAt}`)}`,
+      title: truncate(`YouTube動画: ${title}`, 80),
+      text: truncate(
+        `【出典種別: ${label}】${caution}${formatDate(video.publishedAt)}公開のYouTube動画「${title}」が紹介されています。${description ? `概要では「${description}」と紹介されています。` : ''}`,
+        MAX_TEXT_LENGTH,
+      ),
+      keywords: ['YouTube', '動画', isTrusted ? '公式・報道系動画' : '最新動画', formatDate(video.publishedAt), truncate(title, 40)],
+      source_title: 'YouTube Updates - Shogo Fan Site',
+      source_url: 'https://sho5.org/youtube.html',
+    };
+  });
 }
 
 function fanReactionItems(posts, kind) {
   const isX = kind === 'x';
   const label = isX ? 'X' : 'Bluesky';
-  return newestFirst(posts, post => post?.createdAt)
-    .slice(0, 10)
-    .map(post => {
-      if (!isRecord(post)) fail(`${label}データの形式が不正です`);
-      const text = truncate(post.text, 300);
-      if (!text) fail(`${label}データに本文がありません`);
-      const author = cleanText(isX ? post.userName : (post.displayName || post.handle));
-      const url = isX ? post.tweetUrl : post.postUrl;
-      return {
-        id: `dynamic-${kind}-reaction-${stableHash(url || `${post.createdAt}|${text}`)}`,
-        title: `${label}のファン反応 ${formatDate(post.createdAt)}`,
-        text: truncate(
-          `【出典種別: ${label}投稿（ファン反応）】これは${label}に投稿されたファン反応で、投稿者の主張であり、確認済みの事実ではありません。${formatDate(post.createdAt)}に${author ? `${author}さんが` : ''}「${text}」と投稿しています。`,
-          MAX_TEXT_LENGTH,
-        ),
-        keywords: [label, 'ファン反応', '投稿', '最新投稿', formatDate(post.createdAt)],
-        source_title: isX ? 'X Updates - Shogo Fan Site' : 'Bluesky Updates - Shogo Fan Site',
-        source_url: isX ? 'https://sho5.org/x.html' : 'https://sho5.org/bsky.html',
-      };
-    });
+  const sorted = newestFirst(posts, post => post?.createdAt);
+  const trusted = [];
+  const fan = [];
+  const seen = new Set();
+  for (const post of sorted) {
+    if (!isRecord(post)) fail(`${label}データの形式が不正です`);
+    const text = truncate(post.text, 300);
+    if (!text) fail(`${label}データに本文がありません`);
+    const key = normalizedTitle(text);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    const author = cleanText(isX ? post.userName : (post.displayName || post.handle));
+    const isTrusted = isX && TRUSTED_X_USERS.has(author.toLowerCase());
+    (isTrusted ? trusted : fan).push(post);
+  }
+  const selected = isX
+    ? [...trusted.slice(0, 5).map(post => ({ post, trusted: true })), ...fan.slice(0, 5).map(post => ({ post, trusted: false }))]
+    : fan.slice(0, 10).map(post => ({ post, trusted: false }));
+  return selected.map(({ post, trusted: isTrusted }) => {
+    const text = truncate(post.text, 300);
+    const author = cleanText(isX ? post.userName : (post.displayName || post.handle));
+    const url = isX ? post.tweetUrl : post.postUrl;
+    const sourceLabel = isTrusted ? `${label}公式アカウント投稿` : `${label}投稿（ファン反応）`;
+    const caution = isTrusted
+      ? `これは${label}の公式アカウントによる投稿です。`
+      : `これは${label}に投稿されたファン反応で、投稿者の主張であり、確認済みの事実ではありません。`;
+    return {
+      id: `dynamic-${kind}-${isTrusted ? 'official' : 'reaction'}-${stableHash(url || `${post.createdAt}|${text}`)}`,
+      title: isTrusted ? `${label}公式投稿 ${formatDate(post.createdAt)}` : `${label}のファン反応 ${formatDate(post.createdAt)}`,
+      text: truncate(
+        `【出典種別: ${sourceLabel}】${caution}${formatDate(post.createdAt)}に${author ? `${author}さんが` : ''}「${text}」と投稿しています。`,
+        MAX_TEXT_LENGTH,
+      ),
+      keywords: [label, isTrusted ? '公式アカウント' : 'ファン反応', '投稿', '最新投稿', formatDate(post.createdAt)],
+      source_title: isX ? 'X Updates - Shogo Fan Site' : 'Bluesky Updates - Shogo Fan Site',
+      source_url: isX ? 'https://sho5.org/x.html' : 'https://sho5.org/bsky.html',
+    };
+  });
 }
 
 export function buildKnowledge({

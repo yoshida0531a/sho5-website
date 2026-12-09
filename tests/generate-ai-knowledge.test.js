@@ -65,7 +65,7 @@ const episodes = datedItems(7, index => ({
 }));
 
 const youtubeVideos = datedItems(12, index => ({
-  title: `動画${index + 1}`,
+  title: `谷端将伍 動画${index + 1}`,
   description: `動画${index + 1}の概要です。`,
   url: `https://www.youtube.com/watch?v=video${index + 1}`,
   publishedAt: `December ${index + 1}, 2026 at 10:00AM`,
@@ -123,8 +123,8 @@ test('動的項目の件数上限と新しい順選択が正しい', () => {
   const byPrefix = prefix => knowledge.items.filter(item => item.id.startsWith(prefix));
   assert.equal(byPrefix('dynamic-recent-game-').length, 6);
   assert.equal(byPrefix('dynamic-podcast-').length, 5);
-  assert.equal(byPrefix('dynamic-youtube-').length, 10);
-  assert.equal(byPrefix('dynamic-x-reaction-').length, 10);
+  assert.equal(byPrefix('dynamic-youtube-').length, 4);
+  assert.equal(byPrefix('dynamic-x-reaction-').length, 5);
   assert.equal(byPrefix('dynamic-bluesky-reaction-').length, 10);
   assert.match(byPrefix('dynamic-podcast-')[0].title, /第7回/);
   assert.match(byPrefix('dynamic-youtube-')[0].title, /動画12/);
@@ -144,6 +144,25 @@ test('XとBlueskyはファン反応として区別される', () => {
     assert.match(item.text, /出典種別: YouTube動画（投稿者の主張）/);
     assert.match(item.text, /確認済みの事実として断定できません/);
   }
+});
+
+test('公式・報道系YouTubeと公式Xを優先し、釣りタイトルと重複を除く', () => {
+  const knowledge = build({
+    youtubeVideos: [
+      { title: '谷端将伍 衝撃速報', description: '', url: 'https://www.youtube.com/watch?v=clickbait', publishedAt: 'December 12, 2026 at 10:00AM' },
+      { title: '【ハイライト】谷端将伍が適時打', description: '', url: 'https://www.youtube.com/watch?v=highlight', publishedAt: 'December 1, 2026 at 10:00AM' },
+      { title: '【ハイライト】谷端将伍が適時打 #阪神', description: '', url: 'https://www.youtube.com/watch?v=duplicate', publishedAt: 'December 2, 2026 at 10:00AM' },
+    ],
+    xPosts: [
+      { text: '公式発表です。', userName: 'TigersDreamlink', tweetUrl: 'https://x.com/TigersDreamlink/status/1', createdAt: 'December 1, 2026 at 10:00AM' },
+      ...xPosts,
+    ],
+  });
+  const youtube = knowledge.items.filter(item => item.id.startsWith('dynamic-youtube-'));
+  assert.equal(youtube.length, 1);
+  assert.match(youtube[0].text, /YouTube公式・報道系動画/);
+  const official = knowledge.items.find(item => item.id.startsWith('dynamic-x-official-'));
+  assert.match(official.text, /X公式アカウント投稿/);
 });
 
 test('直近試合は入力順によらず日付の新しい順に選ばれる', () => {
