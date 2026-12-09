@@ -61,6 +61,35 @@
       line-height: 1.6;
     }
     .chat-sources a { color: #0057cc; }
+    .chat-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chat-suggestions[hidden] { display: none; }
+    .chat-suggestions-label {
+      flex: 1 1 100%;
+      margin: 0 2px;
+      color: #666;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .chat-suggestion {
+      flex: 1 1 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: #d7deeb;
+      color: #111;
+      font: inherit;
+      font-size: 14px;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+    .chat-suggestion:disabled { opacity: 0.55; cursor: default; }
     .chat-status {
       min-height: 22px;
       margin: 10px 2px 0;
@@ -102,8 +131,15 @@
     }
     .chat-submit:disabled,
     .chat-input:disabled { opacity: 0.55; cursor: default; }
+    .chat-privacy-note {
+      margin: 6px 2px 0;
+      color: #666;
+      font-size: 11px;
+      line-height: 1.5;
+    }
     .chat-input:focus-visible,
     .chat-submit:focus-visible,
+    .chat-suggestion:focus-visible,
     .top-link:focus-visible {
       outline: 2px solid #0057cc;
       outline-offset: 2px;
@@ -125,12 +161,17 @@
   <main class="container">
     <section class="card chat-card" aria-label="Sho5 AIチャット">
       <div id="chat-messages" class="chat-messages" role="log" aria-live="polite" aria-label="会話"></div>
+      <div id="chat-suggestions" class="chat-suggestions" aria-label="質問例">
+        <p class="chat-suggestions-label">example</p>
+        <button class="chat-suggestion" type="button" data-question="谷端将伍選手のプロフィールを教えて">谷端将伍選手のプロフィールを教えて</button>
+      </div>
       <p id="chat-status" class="chat-status" role="status" aria-live="polite"></p>
       <form id="chat-form" class="chat-form">
         <label class="visually-hidden" for="chat-input">質問</label>
         <textarea id="chat-input" class="chat-input" rows="1" maxlength="500" placeholder="質問を入力" autocomplete="off"></textarea>
         <button id="chat-submit" class="chat-submit" type="submit">送信</button>
       </form>
+      <p class="chat-privacy-note">送信した内容はAIの学習に使用しません</p>
     </section>
   </main>
 

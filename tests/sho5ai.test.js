@@ -134,6 +134,27 @@ test('ページは共通CSSを使い、保存や外部依存を持たない', ()
   assert.doesNotMatch(html, /token|トークン/i);
 });
 
+test('質問例ボタンは1件で、押すとそのまま送信し会話開始後に隠れる', () => {
+  const questions = [
+    '谷端将伍選手のプロフィールを教えて',
+  ];
+  assert.equal((html.match(/class="chat-suggestion"/g) ?? []).length, 1);
+  for (const question of questions) {
+    assert.ok(html.includes(`data-question="${question}">${question}</button>`));
+    assert.equal(normalizeQuestion(question), question);
+  }
+  assert.match(html, /id="chat-suggestions" class="chat-suggestions" aria-label="質問例"/);
+  assert.match(html, /<p class="chat-suggestions-label">example<\/p>\s*<button class="chat-suggestion"/);
+  assert.match(html, /\.chat-suggestions-label \{[^}]*color: #666;[^}]*font-size: 12px;/s);
+  assert.match(html, /\.chat-suggestion \{[^}]*min-height: 44px;[^}]*background: #d7deeb;/s);
+  assert.match(html, /\.chat-suggestions\[hidden\] \{ display: none; \}/);
+  assert.match(html, /<\/form>\s*<p class="chat-privacy-note">送信した内容はAIの学習に使用しません<\/p>/);
+  assert.match(html, /\.chat-privacy-note \{[^}]*color: #666;[^}]*font-size: 11px;/s);
+  assert.match(script, /input\.value = button\.dataset\.question \?\? '';\s*form\.requestSubmit\(\);/);
+  assert.match(script, /if \(sending\) return;\s*input\.value = button\.dataset\.question/);
+  assert.match(script, /button\.disabled = true;[\s\S]*suggestionsEl\.hidden = true;/);
+});
+
 test('キーボード表示時の低いviewportでも入力欄を押し出さない', () => {
   for (const selector of ['main\\.container', '\\.chat-card', '\\.chat-messages']) {
     assert.match(html, new RegExp(`${selector} \\{[^}]*min-height: 0;`));
