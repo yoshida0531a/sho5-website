@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EPISODES_URL = 'https://sho5.org/podcast/episodes.json';
-const MAX_ITEMS = 60;
+const MAX_ITEMS = 80;
 const MAX_BYTES = 200 * 1024;
 const MAX_TEXT_LENGTH = 400;
 
@@ -99,14 +99,13 @@ function validateItem(item, label = item?.id ?? '(idなし)') {
   }
   if (
     url.protocol !== 'https:' ||
-    url.hostname !== 'sho5.org' ||
+    !['sho5.org','hanshintigers.jp','m.hanshintigers.jp','score.hanshintigers.jp','i.japan-baseball.jp','www.daily.co.jp','www.sanspo.com','www.nikkansports.com'].includes(url.hostname) ||
     url.username ||
     url.password ||
     url.port ||
-    url.search ||
     url.hash
   ) {
-    fail(`${label}.source_url は sho5.org 配下のHTTPS URLである必要があります`);
+    fail(`${label}.source_url は 許可された出典ドメインのHTTPS URLである必要があります`);
   }
   return item;
 }

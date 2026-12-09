@@ -130,7 +130,7 @@ test('動的項目の件数上限と新しい順選択が正しい', () => {
   assert.match(byPrefix('dynamic-youtube-')[0].title, /動画12/);
   assert.match(byPrefix('dynamic-x-reaction-')[0].text, /応援投稿12/);
   assert.match(byPrefix('dynamic-bluesky-reaction-')[0].text, /Bluesky投稿12/);
-  assert.ok(knowledge.items.length <= 60);
+  assert.ok(knowledge.items.length <= 80);
 });
 
 test('XとBlueskyはファン反応として区別される', () => {
@@ -171,7 +171,7 @@ test('重複ID、出典URL、本文長、項目数を検証する', () => {
       ...knowledge,
       items: [{ ...knowledge.items[0], source_url: 'https://example.com/' }],
     }),
-    /sho5\.org/,
+    /許可された出典ドメイン/,
   );
   assert.throws(
     () => validateKnowledge({
@@ -183,12 +183,12 @@ test('重複ID、出典URL、本文長、項目数を検証する', () => {
   assert.throws(
     () => validateKnowledge({
       ...knowledge,
-      items: Array.from({ length: 61 }, (_, index) => ({
+      items: Array.from({ length: 81 }, (_, index) => ({
         ...knowledge.items[0],
         id: `item-${index}`,
       })),
     }),
-    /60 件以下/,
+    /80 件以下/,
   );
 });
 

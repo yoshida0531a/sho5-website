@@ -64,16 +64,15 @@ test('知識項目のIDに重複がない', () => {
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('出典URLはすべて sho5.org 配下のHTTPS URLである', () => {
+test('出典URLはすべて許可された出典ドメインのHTTPS URLである', () => {
   for (const item of knowledge.items) {
     assertTrimmedString(item.source_url, `${item.id}.source_url`);
     const url = new URL(item.source_url);
     assert.equal(url.protocol, 'https:', `${item.id}.source_url はHTTPSであること`);
-    assert.equal(url.hostname, 'sho5.org', `${item.id}.source_url は sho5.org 配下であること`);
+    assert.ok(['sho5.org','hanshintigers.jp','m.hanshintigers.jp','score.hanshintigers.jp','i.japan-baseball.jp','www.daily.co.jp','www.sanspo.com','www.nikkansports.com'].includes(url.hostname), `${item.id}.source_url は許可された出典ドメインであること`);
     assert.equal(url.username, '', `${item.id}.source_url にユーザー名を含めないこと`);
     assert.equal(url.password, '', `${item.id}.source_url にパスワードを含めないこと`);
     assert.equal(url.port, '', `${item.id}.source_url にポートを含めないこと`);
-    assert.equal(url.search, '', `${item.id}.source_url にクエリを含めないこと`);
     assert.equal(url.hash, '', `${item.id}.source_url にフラグメントを含めないこと`);
     assert.ok(url.pathname.startsWith('/'), `${item.id}.source_url のパスが / から始まること`);
   }
@@ -81,7 +80,7 @@ test('出典URLはすべて sho5.org 配下のHTTPS URLである', () => {
 
 test('日次生成された動的知識を含み、件数とサイズが上限内である', async () => {
   const raw = await readFile(new URL('../ai/knowledge.json', import.meta.url), 'utf8');
-  assert.ok(knowledge.items.length <= 60, 'items は60件以下であること');
+  assert.ok(knowledge.items.length <= 80, 'items は80件以下であること');
   assert.ok(Buffer.byteLength(raw, 'utf8') <= 200 * 1024, 'knowledge.json は200KiB以下であること');
   assert.ok(
     knowledge.items.some(item => item.id === 'dynamic-season-results'),

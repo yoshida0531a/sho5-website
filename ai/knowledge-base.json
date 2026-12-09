@@ -1,41 +1,189 @@
 {
   "version": 1,
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "items": [
     {
       "id": "tanihata-profile",
       "title": "谷端将伍のプロフィール",
-      "text": "谷端将伍は、阪神タイガースに所属するプロ野球選手です。阪神タイガースからドラフト2位指名を受け、日本大学野球部出身で、侍ジャパン大学代表に選ばれました。",
+      "text": "谷端将伍（たにはた・しょうご）は阪神タイガースの内野手で、背番号は25です。2004年3月17日生まれ、石川県出身、178cm・80kg、右投げ右打ちです。星稜高校から日本大学へ進み、2025年ドラフト2位で阪神に入団しました。",
       "keywords": [
         "谷端将伍",
-        "阪神タイガース",
-        "プロ野球選手",
-        "ドラフト2位",
-        "日本大学",
-        "侍ジャパン大学代表"
+        "背番号25",
+        "生年月日",
+        "出身地",
+        "身長",
+        "体重",
+        "右投げ右打ち",
+        "内野手"
       ],
-      "source_title": "Sho5 Fan Site - 谷端将伍応援サイト",
-      "source_url": "https://sho5.org/"
+      "source_title": "阪神タイガース公式 選手プロフィール",
+      "source_url": "https://m.hanshintigers.jp/data/player_detail/2027/25"
     },
     {
       "id": "tanihata-career",
       "title": "谷端将伍の経歴",
-      "text": "谷端将伍は日本大学野球部出身です。侍ジャパン大学代表として紹介されており、阪神タイガースからドラフト2位指名を受けました。",
+      "text": "谷端将伍は星稜高校、日本大学を経て阪神タイガースへ入団しました。日本大学では東都大学野球1部リーグで首位打者を2度、ベストナインを3度受賞し、4年秋の2部リーグではサイクル安打を達成しました。",
       "keywords": [
         "経歴",
-        "日本大学野球部",
-        "日大",
-        "侍ジャパン大学代表",
-        "ドラフト2位",
-        "阪神タイガース"
+        "星稜高校",
+        "日本大学",
+        "首位打者",
+        "ベストナイン",
+        "サイクル安打",
+        "東都大学野球"
       ],
-      "source_title": "Sho5 Fan Site - 谷端将伍応援サイト",
-      "source_url": "https://sho5.org/"
+      "source_title": "サンケイスポーツ 谷端将伍ドラフト記事",
+      "source_url": "https://www.sanspo.com/article/20251024-5ZYXV7VAP5KBFJ27UNP72HIVEM/?outputType=theme_tigers"
+    },
+    {
+      "id": "tanihata-childhood-dream",
+      "title": "谷端将伍の少年時代と夢",
+      "text": "谷端将伍は石川県白山市で生まれ、東明小学校1年から松任ブルーウイングスで野球を始めました。小学生の頃から「プロ野球選手になりたい」と夢を語っていたと、父が振り返っています。",
+      "keywords": [
+        "小学校",
+        "夢",
+        "少年時代",
+        "東明小学校",
+        "松任ブルーウイングス",
+        "白山市"
+      ],
+      "source_title": "デイリースポーツ ドラフト選手特集・谷端将伍",
+      "source_url": "https://www.daily.co.jp/tigers/2025/12/02/0019768419.shtml"
+    },
+    {
+      "id": "tanihata-school-career",
+      "title": "谷端将伍の中学・高校時代",
+      "text": "谷端将伍は星稜中学校では軟式野球部に所属し、星稜高校では2年秋からベンチ入りしました。高校3年夏は石川大会準々決勝まで進みましたが、部員の新型コロナウイルス感染により出場を辞退し、甲子園出場はありませんでした。",
+      "keywords": [
+        "星稜中学校",
+        "星稜高校",
+        "甲子園",
+        "高校時代",
+        "石川大会"
+      ],
+      "source_title": "サンケイスポーツ 谷端将伍ドラフト記事",
+      "source_url": "https://www.sanspo.com/article/20251024-5ZYXV7VAP5KBFJ27UNP72HIVEM/?outputType=theme_tigers"
+    },
+    {
+      "id": "tanihata-university",
+      "title": "谷端将伍の大学時代",
+      "text": "谷端将伍は日本大学で1年春に東都大学野球リーグへデビューしました。3年春・秋に2季連続で首位打者となり、1部リーグ通算では打率.283、6本塁打、28打点を記録しました。",
+      "keywords": [
+        "日本大学",
+        "日大",
+        "大学時代",
+        "首位打者",
+        "東都大学野球",
+        "通算成績"
+      ],
+      "source_title": "デイリースポーツ ドラフト選手特集・谷端将伍",
+      "source_url": "https://www.daily.co.jp/tigers/2025/12/02/0019768419.shtml"
+    },
+    {
+      "id": "tanihata-japan-university-team",
+      "title": "谷端将伍の侍ジャパン大学代表",
+      "text": "谷端将伍は2025年の第45回日米大学野球選手権大会で侍ジャパン大学日本代表に選ばれました。第4戦では先発出場し、3安打3打点を記録してチームの勝利に貢献しました。",
+      "keywords": [
+        "侍ジャパン",
+        "大学日本代表",
+        "日米大学野球",
+        "2025年",
+        "3安打3打点"
+      ],
+      "source_title": "侍ジャパン公式 試合レポート",
+      "source_url": "https://i.japan-baseball.jp/jp/news/press/20250712_1.html"
+    },
+    {
+      "id": "tanihata-draft-goal",
+      "title": "谷端将伍のドラフトと目標",
+      "text": "谷端将伍は2025年ドラフト会議で阪神タイガースから2位指名を受けました。指名後の取材では、プロでの目標として2000安打を掲げ、長く現役を続けて日本を代表する選手になりたいと語りました。",
+      "keywords": [
+        "ドラフト",
+        "2025年",
+        "2位指名",
+        "2000安打",
+        "目標"
+      ],
+      "source_title": "サンケイスポーツ 谷端将伍ドラフト記事",
+      "source_url": "https://www.sanspo.com/article/20251024-5ZYXV7VAP5KBFJ27UNP72HIVEM/?outputType=theme_tigers"
+    },
+    {
+      "id": "tanihata-position-style",
+      "title": "谷端将伍のポジションと特徴",
+      "text": "谷端将伍は右投げ右打ちの内野手で、主に二塁と三塁を守り、外野の経験もあります。大学時代は首位打者を2度獲得した打撃が持ち味で、座右の銘は「執念」です。",
+      "keywords": [
+        "ポジション",
+        "二塁手",
+        "三塁手",
+        "外野",
+        "特徴",
+        "座右の銘",
+        "執念"
+      ],
+      "source_title": "デイリースポーツ ドラフト選手特集・谷端将伍",
+      "source_url": "https://www.daily.co.jp/tigers/2025/12/02/0019768419.shtml"
+    },
+    {
+      "id": "tanihata-first-team-debut",
+      "title": "谷端将伍の一軍初出場",
+      "text": "谷端将伍は2026年8月19日の東京ヤクルトスワローズ戦で初めて出場選手登録され、「7番・二塁手」で先発して一軍初出場を果たしました。その試合ではプロ初犠打を記録しました。",
+      "keywords": [
+        "一軍初出場",
+        "初昇格",
+        "初スタメン",
+        "2026年8月19日",
+        "ヤクルト戦",
+        "初犠打"
+      ],
+      "source_title": "日刊スポーツ 谷端将伍契約更改記事",
+      "source_url": "https://www.nikkansports.com/baseball/news/202611130000476.html"
+    },
+    {
+      "id": "tanihata-rookie-season",
+      "title": "谷端将伍のルーキーイヤー",
+      "text": "谷端将伍の2026年は一軍出場1試合で、主にファームで経験を積みました。ファームでは101試合に出場し、打率.231、0本塁打、27打点でした。",
+      "keywords": [
+        "ルーキーイヤー",
+        "2026年",
+        "ファーム",
+        "101試合",
+        "打率.231",
+        "27打点"
+      ],
+      "source_title": "日刊スポーツ 谷端将伍契約更改記事",
+      "source_url": "https://www.nikkansports.com/baseball/news/202611130000476.html"
+    },
+    {
+      "id": "tanihata-contract-2026",
+      "title": "谷端将伍の2026年契約更改",
+      "text": "谷端将伍は2026年11月13日に初めての契約更改交渉に臨み、現状維持の1200万円でサインしたと報じられました。金額は推定です。",
+      "keywords": [
+        "契約更改",
+        "2026年",
+        "1200万円",
+        "現状維持",
+        "年俸"
+      ],
+      "source_title": "日刊スポーツ 谷端将伍契約更改記事",
+      "source_url": "https://www.nikkansports.com/baseball/news/202611130000476.html"
+    },
+    {
+      "id": "tanihata-autumn-camp-2026",
+      "title": "谷端将伍の2026年秋季キャンプ",
+      "text": "谷端将伍は2026年秋季キャンプの参加メンバーに内野手として名を連ねました。キャンプは11月1日から18日まで行われる日程でした。",
+      "keywords": [
+        "秋季キャンプ",
+        "2026年",
+        "参加メンバー",
+        "内野手"
+      ],
+      "source_title": "阪神タイガース公式 秋季キャンプ2026",
+      "source_url": "https://score.hanshintigers.jp/news/autumn_camp2026/"
     },
     {
       "id": "site-overview",
       "title": "Sho5 Fan Siteの概要",
-      "text": "Sho5 Fan Siteは、谷端将伍を応援するファンサイトです。トップページからX Post、Bluesky、Youtube、Radio、Sho5 Meter、Results、Photo Galleryなどのページへ移動できます。",
+      "text": "Sho5 Fan Siteは、谷端将伍を応援するファンサイトです。トップページからX Post、Bluesky、Youtube、Radio、Sho5 Meter、Results、sho5ai、Photo Galleryなどのページへ移動できます。",
       "keywords": [
         "Sho5 Fan Site",
         "ファンサイト",
@@ -49,8 +197,9 @@
     {
       "id": "site-top-links",
       "title": "トップページのリンク",
-      "text": "トップページには、LINE OfficialとScheduleへのリンクもあります。サイト内の主要ページとあわせて、トップページが案内の入口になっています。",
+      "text": "トップページには、sho5ai、LINE Official、Scheduleへのリンクもあります。サイト内の主要ページとあわせて、トップページが案内の入口になっています。",
       "keywords": [
+        "sho5ai",
         "LINE Official",
         "Schedule",
         "スケジュール",
@@ -202,6 +351,20 @@
       ],
       "source_title": "Results - 谷端将伍",
       "source_url": "https://sho5.org/results.html"
+    },
+    {
+      "id": "sho5ai-page",
+      "title": "sho5aiページ",
+      "text": "sho5aiは、谷端将伍選手とsho5.org掲載情報について質問できるチャットです。トップページのsho5aiリンクから開けます。回答には根拠となった出典が表示されます。",
+      "keywords": [
+        "sho5ai",
+        "チャット",
+        "質問",
+        "AI",
+        "トップページ"
+      ],
+      "source_title": "sho5ai",
+      "source_url": "https://sho5.org/sho5ai.html"
     }
   ]
 }
