@@ -108,6 +108,17 @@ test('英語日付とISO日付を解釈できる', () => {
   assert.equal(parseDate('not a date'), null);
 });
 
+test('秒なしのタイムゾーンなしISO日時を日本時間として解釈する', () => {
+  assert.equal(
+    parseDate('2026-12-01T10:00').toISOString(),
+    '2026-12-01T01:00:00.000Z',
+  );
+  assert.equal(
+    parseDate('2026-12-01 10:00').toISOString(),
+    '2026-12-01T01:00:00.000Z',
+  );
+});
+
 test('タイムゾーンなし日時は実行環境によらず日本時間として解釈する', () => {
   // 21:24 JST is 12:24 UTC on the same calendar day. Under TZ=UTC the old
   // Date.parse behaviour displayed this as 2026/5/9 in Japan.
