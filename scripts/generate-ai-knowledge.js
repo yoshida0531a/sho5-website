@@ -105,7 +105,8 @@ export function parseDate(value) {
   const naiveIso = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?$/
     .exec(text);
   if (naiveIso) {
-    const [, year, month, day, hour, minute, second = '0'] = naiveIso.map(Number);
+    const [, year, month, day, hour, minute] = naiveIso.map(Number);
+    const second = Number(naiveIso[6] ?? 0);
     const date = new Date(Date.UTC(year, month - 1, day, hour - 9, minute, second));
     const jst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
     if (
