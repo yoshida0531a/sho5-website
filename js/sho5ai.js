@@ -14,6 +14,12 @@ export const MAX_REQUEST_MESSAGES = 4;
 export const MAX_REQUEST_CHARS = 1000;
 export const API_TIMEOUT_MS = 30000;
 export const OFFLINE_MESSAGE = 'Sho5 AIは現在利用できません。時間をおいて、もう一度お試しください。';
+export const UNKNOWN_ANSWER = '分かりません。';
+export const UNKNOWN_GUIDANCE = 'このサイトの掲載情報だけでは、質問への回答を確認できませんでした。\n\n下の質問例なら回答できるかもしれません。プロフィール・大学時代・成績・Xの話題・ラジオなどについて聞いてみてください。';
+
+export function unknownAnswerMessage(answer) {
+  return typeof answer === 'string' && answer.trim() === UNKNOWN_ANSWER ? UNKNOWN_GUIDANCE : null;
+}
 
 export function normalizeQuestion(value) {
   const question = String(value ?? '').trim();
@@ -144,6 +150,13 @@ export function initSho5aiChat({ provider = createApiChatProvider() } = {}) {
   const statusEl = document.getElementById('chat-status');
   if (!form || !input || !submit || !messagesEl || !statusEl) return;
 
+  // A link from another page (e.g. the X page) may preset a question via
+  // ?q=...; it is only filled in, never sent automatically.
+  try {
+    const preset = normalizeQuestion(new URLSearchParams(globalThis.location?.search ?? '').get('q'));
+    if (preset) input.value = preset;
+  } catch { /* no preset */ }
+
   // Conversation history lives only in this in-memory array.
   let history = [];
   let sending = false;
@@ -189,7 +202,16 @@ export function initSho5aiChat({ provider = createApiChatProvider() } = {}) {
     const requestMessages = trimHistory([...history, { role: 'user', content: question }]);
     try {
       const result = parseChatResponse(await provider.reply(requestMessages));
-      appendMessage(messagesEl, 'assistant', result.answer, result.sources);
+      const guidance = unknownAnswerMessage(result.answer);
+      appendMessage(messagesEl, 'assistant', guidance ?? result.answer, result.sources);
+      if (guidance && suggestionsEl) {
+        // Offer the example questions again so an unanswered question leads
+        // to a next one instead of a dead end.
+        suggestionsEl.hidden = false;
+        for (const button of suggestionsEl.querySelectorAll('.chat-suggestion')) {
+          button.disabled = false;
+        }
+      }
       history = trimHistory([...requestMessages, { role: 'assistant', content: result.answer }]);
       statusEl.textContent = '';
     } catch {

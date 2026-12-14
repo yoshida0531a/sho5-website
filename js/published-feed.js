@@ -16,13 +16,13 @@ function errorKind(response) {
 // returns the same result shape, so the caller replaces the early view with
 // the complete one. If the index cannot be read or is invalid, stage 1 is
 // skipped and stage 2 reproduces the original error semantics exactly.
-async function loadNormalXFeed(fetchImpl, { paths, today, release, releaseResponse, releaseUrl, onItems }) {
+async function loadNormalXFeed(fetchImpl, { paths, today, release, releaseResponse, releaseUrl, onItems, indexPromise }) {
   const feed = 'x';
   const errors = [];
   if (!release && releaseResponse.status !== 404) errors.push(errorKind(releaseResponse) || 'corrupt');
 
   // Stage 1: index + the most recent day files only.
-  const index = await readJson(fetchImpl, paths.index);
+  const index = await (indexPromise ?? readJson(fetchImpl, paths.index));
   const indexError = errorKind(index);
   const datesValid = !indexError && Array.isArray(index.data?.dates)
     && index.data.dates.every(day => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day));
@@ -116,7 +116,11 @@ export async function loadPublishedFeed(fetchImpl, feed, now = new Date(), { onI
   const normalX = feed === 'x' && !batch;
   const today = jstDateKey(now);
   const releaseUrl = `${paths.index.replace(/\/(x|youtube|bluesky)\/index\.json$/, '')}/notification${batch && /^[a-f0-9-]{36}$/.test(batch) ? `/${batch}` : ''}.json`;
-  const releaseResponse = await readJson(fetchImpl, releaseUrl);
+  // On the normal X page the index does not depend on the notification
+  // response, so fetch both at once instead of waiting in series.
+  const releasePromise = readJson(fetchImpl, releaseUrl);
+  const indexPromise = normalX ? readJson(fetchImpl, paths.index) : null;
+  const releaseResponse = await releasePromise;
   const release = !errorKind(releaseResponse) && releaseResponse.data?.version === 1
     && /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(releaseResponse.data.id || '')
     && (!batch || releaseResponse.data.id === batch)
@@ -143,7 +147,7 @@ export async function loadPublishedFeed(fetchImpl, feed, now = new Date(), { onI
   // The normal X page renders in two stages: recent posts first, the rest in
   // the background. Every other feed and pinned batch links keep the original
   // single-pass load below, unchanged.
-  if (normalX) return loadNormalXFeed(fetchImpl, { paths, today, release, releaseResponse, releaseUrl, onItems });
+  if (normalX) return loadNormalXFeed(fetchImpl, { paths, today, release, releaseResponse, releaseUrl, onItems, indexPromise });
   if (release && !normalX) onItems?.(release.items[feed],{release,currentIds:release.items[feed].map(item=>itemId(feed,item))});
   const requests = [releaseUrl, paths.archive, paths.index, paths.day(today)].filter(Boolean);
   const [archive, index, current] = await Promise.all([

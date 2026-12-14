@@ -9,6 +9,8 @@ import {
   safeSourceUrl,
   trimHistory,
   trimRequestHistory,
+  unknownAnswerMessage,
+  UNKNOWN_GUIDANCE,
 } from '../js/sho5ai.js';
 
 const html = readFileSync(new URL('../sho5ai.html', import.meta.url), 'utf8');
@@ -137,11 +139,16 @@ test('ページは共通CSSを使い、保存や外部依存を持たない', ()
   assert.doesNotMatch(html, /token|トークン/i);
 });
 
-test('質問例ボタンは1件で、押すとそのまま送信し会話開始後に隠れる', () => {
+test('質問例ボタンは6件で、押すとそのまま送信し会話開始後に隠れる', () => {
   const questions = [
     '谷端将伍選手のプロフィールを教えて',
+    '大学時代はどんな成績だった？',
+    '一軍デビューはいつ？',
+    '2026年のファーム成績は？',
+    'Xではどんな話題が多かった？',
+    '最近のラジオでは何を話した？',
   ];
-  assert.equal((html.match(/class="chat-suggestion"/g) ?? []).length, 1);
+  assert.equal((html.match(/class="chat-suggestion"/g) ?? []).length, 6);
   for (const question of questions) {
     assert.ok(html.includes(`data-question="${question}">${question}</button>`));
     assert.equal(normalizeQuestion(question), question);
@@ -172,4 +179,27 @@ test('表示はtextContentを使い、推論先はprovider境界で分離され�
   assert.doesNotMatch(script, /innerHTML/);
   assert.match(script, /createApiChatProvider/);
   assert.match(script, /provider\.reply\(requestMessages\)/);
+});
+
+test('「分かりません。」は次の質問例への案内に置き換わる', () => {
+  assert.equal(unknownAnswerMessage('分かりません。'), UNKNOWN_GUIDANCE);
+  assert.equal(unknownAnswerMessage(' 分かりません。 '), UNKNOWN_GUIDANCE);
+  assert.equal(unknownAnswerMessage('谷端選手は…'), null);
+  assert.match(UNKNOWN_GUIDANCE, /掲載情報だけでは/);
+  assert.match(script, /guidance && suggestionsEl[\s\S]*suggestionsEl\.hidden = false;/);
+});
+
+test('Xページからの導線は質問を入力欄に入れるだけで自動送信しない', () => {
+  const xhtml = readFileSync(new URL('../x.html', import.meta.url), 'utf8');
+  assert.match(xhtml, /href="sho5ai\.html\?q=[^"]+"/);
+  assert.match(xhtml, /Sho5 AIに聞いてみよう/);
+  assert.match(script, /URLSearchParams[\s\S]*get\('q'\)/);
+  assert.doesNotMatch(script, /preset[\s\S]{0,120}requestSubmit/);
+});
+
+test('XページはGoogle Fontsを使わずWorkerへpreconnectする', () => {
+  const xhtml = readFileSync(new URL('../x.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(xhtml, /fonts\.googleapis\.com|Noto Sans JP/);
+  assert.match(xhtml, /<link rel="preconnect" href="https:\/\/twitter-to-line\.chjqnfv62h\.workers\.dev" crossorigin>/);
+  assert.match(xhtml, /font-family: -apple-system/);
 });

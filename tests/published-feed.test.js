@@ -488,3 +488,20 @@ test('staged loading leaves YouTube and pinned batch paths on the original singl
   assert.ok(batchCycles.every(cycle => cycle.message !== '過去の投稿を読み込み中…'));
   assert.ok(batchCycles.every(cycle => !cycle.loading));
 });
+
+test('normal X page fetches the index without waiting for the notification response', async () => {
+  const mock = routesFor('x', { archive: [oldX], yesterday: [yesterdayX] });
+  let finish;
+  const gate = new Promise(resolve => { finish = resolve; });
+  const calls = [];
+  const result = loadPublishedFeed(async url => {
+    calls.push(url);
+    if (url.endsWith('/notification.json')) await gate;
+    return mock.fetchImpl(url);
+  }, 'x', now);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.ok(calls.includes(`${FEED_API}/x/index.json`), 'index fetch started while notification was pending');
+  finish();
+  const loaded = await result;
+  assert.equal(loaded.kind, 'ready');
+});

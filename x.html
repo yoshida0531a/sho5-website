@@ -8,12 +8,12 @@
   <meta name="description" content="阪神タイガース・谷端将伍選手に関するX投稿をまとめています。試合や練習、イベントなどの情報を紹介します。">
   <link rel="canonical" href="https://sho5.org/x.html">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"谷端将伍のX投稿まとめ","description":"阪神タイガース・谷端将伍選手に関するX投稿をまとめています。","url":"https://sho5.org/x.html","inLanguage":"ja","about":{"@type":"Person","name":"谷端将伍"}}</script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://twitter-to-line.chjqnfv62h.workers.dev" crossorigin>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0; padding: 0;
-      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, 'Yu Gothic', YuGothic, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, 'Yu Gothic', YuGothic, sans-serif;
       background-color: white; color: black;
       overflow-x: hidden;
     }
@@ -119,6 +119,8 @@
     .scroll-to-top:hover {
       background-color: rgba(0, 0, 0, 0.9);
     }
+    .ai-link { margin: 0 0 20px; font-size: 14px; line-height: 1.6; }
+    .ai-link a { color: #0057cc; }
     footer { text-align: center; font-size: 12px; margin: 20px 0; }
   </style>
 </head>
@@ -127,6 +129,7 @@
   <header>X Updates</header>
   <section class="tweet-feed">
     <input type="text" id="search" placeholder="Search tweets...">
+    <p class="ai-link">谷端選手についてもっと知りたくなったら、<a href="sho5ai.html?q=X%E3%81%A7%E3%81%AF%E3%81%A9%E3%82%93%E3%81%AA%E8%A9%B1%E9%A1%8C%E3%81%8C%E5%A4%9A%E3%81%8B%E3%81%A3%E3%81%9F%EF%BC%9F">Sho5 AIに聞いてみよう</a></p>
     <p id="feed-message" role="status"></p>
     <div id="tweet-container"></div>
     <button id="past-posts-btn" type="button">さらに過去の投稿を見る</button>
@@ -134,7 +137,7 @@
   <footer>Copyright © 2023-2025 Akira Yoshida.</footer>
   <button class="scroll-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="トップに戻る">↑</button>
   <script type="module">
-    import { mountPublishedFeed } from './js/feed-page.js?v=20261118-fastx3';
+    import { mountPublishedFeed } from './js/feed-page.js?v=20261214-fastx4';
     mountPublishedFeed({ document, feed: 'x' });
   </script>
 </body>
