@@ -10,6 +10,7 @@ function routesFor(feed, { today = [], archive = [], yesterday = [], indexStatus
   const name = feed === 'x' ? 'x' : 'youtube';
   const routes = {
     [`${FEED_API}/notification.json`]: { status: 404, data: { error: 'not_prepared' } },
+    [`${FEED_API}/x/bootstrap.json`]: { status: 404, data: { error: 'not_prepared' } },
     [`data/${name}-public.json`]: { data: archive },
     [`${FEED_API}/${name}/index.json`]: { status: indexStatus, data: { version: 1, dates: yesterday.length ? ['2026-10-22'] : [] } },
     [`${FEED_API}/${name}/2026-10-23.json`]: { status: todayStatus, data: { items: today, status: { received: 0, published: 0, rejected: 0, held: 0 } } },
@@ -314,6 +315,7 @@ const stagedOlder = { tweetUrl: 'https://x.com/fan/status/2112500000000000000', 
 function stagedMock({ olderGate } = {}) {
   const routes = {
     [`${FEED_API}/notification.json`]: { status: 404, data: { error: 'not_prepared' } },
+    [`${FEED_API}/x/bootstrap.json`]: { status: 404, data: { error: 'not_prepared' } },
     'data/x-public.json': { data: [] },
     [`${FEED_API}/x/index.json`]: { data: { version: 1, dates: ['2026-10-21', '2026-10-22', '2026-10-23'] } },
     [`${FEED_API}/x/2026-10-23.json`]: { data: { items: [stagedToday], status: { received: 0, published: 0, rejected: 0, held: 0 } } },
@@ -499,9 +501,52 @@ test('normal X page fetches the index without waiting for the notification respo
     if (url.endsWith('/notification.json')) await gate;
     return mock.fetchImpl(url);
   }, 'x', now);
-  await new Promise(resolve => setImmediate(resolve));
+  await flushUntil(() => calls.includes(`${FEED_API}/x/index.json`));
   assert.ok(calls.includes(`${FEED_API}/x/index.json`), 'index fetch started while notification was pending');
   finish();
   const loaded = await result;
   assert.equal(loaded.kind, 'ready');
+});
+
+test('normal X renders stage 1 from one bootstrap request without waiting for notification, index, or day files', async () => {
+  const mock = stagedMock({});
+  mock.routes[`${FEED_API}/x/bootstrap.json`] = { data: {
+    version: 1,
+    index: { version: 1, dates: ['2026-10-21', '2026-10-22', '2026-10-23'] },
+    days: {
+      '2026-10-23': { items: [stagedToday] },
+      '2026-10-22': { items: [yesterdayX] },
+    },
+  } };
+  let finishNotification;
+  const notificationGate = new Promise(resolve => { finishNotification = resolve; });
+  const stages = [];
+  let finished = false;
+  const pending = loadPublishedFeed(async url => {
+    if (url.endsWith('/notification.json')) await notificationGate;
+    return mock.fetchImpl(url);
+  }, 'x', now, { onItems: (items, cycle) => stages.push({ items, cycle }) })
+    .then(result => { finished = true; return result; });
+  await flushUntil(() => stages.length === 1);
+  assert.equal(finished, false, 'stage 1 rendered while notification was still pending');
+  assert.deepEqual(stages[0].items.map(item => item.text), [stagedToday.text, yesterdayX.text]);
+  assert.equal(stages[0].cycle.loading, true);
+  // No individual index or recent-day requests were needed for stage 1.
+  assert.ok(!mock.calls.includes(`${FEED_API}/x/index.json`));
+  assert.ok(!mock.calls.includes(`${FEED_API}/x/2026-10-23.json`));
+  assert.ok(!mock.calls.includes(`${FEED_API}/x/2026-10-22.json`));
+  finishNotification();
+  const result = await pending;
+  assert.equal(result.kind, 'ready');
+  assert.deepEqual(result.items.map(item => item.text), [stagedToday.text, yesterdayX.text, stagedOlder.text]);
+});
+
+test('normal X falls back to index and day files when bootstrap is invalid', async () => {
+  const mock = stagedMock({});
+  mock.routes[`${FEED_API}/x/bootstrap.json`] = { data: { version: 1, index: { dates: ['../../private'] }, days: {} } };
+  const result = await loadPublishedFeed(mock.fetchImpl, 'x', now);
+  assert.equal(result.kind, 'ready');
+  assert.deepEqual(result.items.map(item => item.text), [stagedToday.text, yesterdayX.text, stagedOlder.text]);
+  assert.ok(mock.calls.includes(`${FEED_API}/x/index.json`));
+  assert.ok(mock.calls.every(url => !url.includes('private')));
 });

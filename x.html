@@ -9,6 +9,14 @@
   <link rel="canonical" href="https://sho5.org/x.html">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"谷端将伍のX投稿まとめ","description":"阪神タイガース・谷端将伍選手に関するX投稿をまとめています。","url":"https://sho5.org/x.html","inLanguage":"ja","about":{"@type":"Person","name":"谷端将伍"}}</script>
   <link rel="preconnect" href="https://twitter-to-line.chjqnfv62h.workers.dev" crossorigin>
+  <link rel="modulepreload" href="./js/feed-page.js?v=20261214-fastx5">
+  <link rel="modulepreload" href="./js/published-feed.js?v=20261214-fastx5">
+  <link rel="modulepreload" href="./js/daily-feed.js?v=20261102-timeline">
+  <link rel="modulepreload" href="./js/public-feed.js">
+  <link rel="modulepreload" href="./js/feed-behavior.js?v=20261102-timeline">
+  <link rel="modulepreload" href="./js/feed-render.js?v=20261102-timeline">
+  <link rel="modulepreload" href="./js/text.js">
+  <link rel="modulepreload" href="./js/safe-url.js?v=20261024-bluesky">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
@@ -137,7 +145,7 @@
   <footer>Copyright © 2023-2025 Akira Yoshida.</footer>
   <button class="scroll-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="トップに戻る">↑</button>
   <script type="module">
-    import { mountPublishedFeed } from './js/feed-page.js?v=20261214-fastx4';
+    import { mountPublishedFeed } from './js/feed-page.js?v=20261214-fastx5';
     mountPublishedFeed({ document, feed: 'x' });
   </script>
 </body>
