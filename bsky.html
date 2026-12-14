@@ -6,12 +6,11 @@
   <title>Bluesky Updates - Shogo Fan Site</title>
   <meta name="description" content="谷端選手に関するBlueskyの投稿を紹介しています。">
   <link rel="canonical" href="https://sho5.org/bsky.html">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0; padding: 0;
-      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, 'Yu Gothic', YuGothic, sans-serif;
+      font-family: var(--font-site);
       background-color: white; color: black;
     }
     .top-link {
@@ -22,7 +21,7 @@
       color: black;
       text-decoration: none;
       z-index: 1000;
-      font-family: Arial, sans-serif;
+      font-family: var(--font-site);
     }
     .top-link:hover { text-decoration: underline; }
     header {
@@ -51,7 +50,7 @@
     .post-item h3 { overflow-wrap: anywhere; }
     .post-item .date { margin: 5px 0; font-size: 12px; color: #666; }
     .post-item .post-text {
-      margin: 10px 0; font-size: 14px; line-height: 1.5;
+      margin: 10px 0; font-size: 16px; line-height: 1.5;
       white-space: pre-wrap; overflow-wrap: anywhere;
     }
     .post-link {
@@ -100,6 +99,10 @@
     .scroll-to-top:hover { background-color: rgba(0, 0, 0, 0.9); }
     footer { text-align: center; font-size: 12px; margin: 20px 0; }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/typography.css?v=20261215">
 </head>
 <body>
   <a href="index.html" class="top-link" aria-label="トップへ戻る">←</a>

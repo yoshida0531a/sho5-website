@@ -8,7 +8,7 @@
   box-sizing: border-box;
   background: #fff;
   color: #111;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-site);
 }
 .photo-access form { width: min(320px, calc(100vw - 48px)); text-align: left; }
 .photo-access h1 { display: block; margin: 0 0 24px; font-size: 24px; }
