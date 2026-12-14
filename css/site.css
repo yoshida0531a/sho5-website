@@ -1,12 +1,12 @@
 /* sho5.org 共通CSS（第一段階: results.html のみ移行済み）
    基本色・フォント・ページタイトル・コンテナ・戻るリンク・カードの正本。
    ページ固有のスタイルは各ページのインラインに残す。
-   フォントの割れ（Poppins / Noto Sans JP）は統一していない。 */
+   フォントは css/typography.css が正本（英数字Poppins＋日本語は端末標準）。 */
 *, *::before, *::after { box-sizing: border-box; }
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', Meiryo, sans-serif;
+  font-family: var(--font-site);
   background: #fff;
   color: #111;
 }

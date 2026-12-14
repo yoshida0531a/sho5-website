@@ -197,9 +197,11 @@ test('Xページからの導線は質問を入力欄に入れるだけで自動�
   assert.doesNotMatch(script, /preset[\s\S]{0,120}requestSubmit/);
 });
 
-test('XページはGoogle Fontsを使わずWorkerへpreconnectする', () => {
+test('XページはPoppinsと共通フォントCSSを使いWorkerへpreconnectする', () => {
   const xhtml = readFileSync(new URL('../x.html', import.meta.url), 'utf8');
-  assert.doesNotMatch(xhtml, /fonts\.googleapis\.com|Noto Sans JP/);
+  assert.match(xhtml, /fonts\.googleapis\.com.*Poppins/);
+  assert.doesNotMatch(xhtml, /Noto\+Sans\+JP/);
+  assert.match(xhtml, /css\/typography\.css/);
   assert.match(xhtml, /<link rel="preconnect" href="https:\/\/twitter-to-line\.chjqnfv62h\.workers\.dev" crossorigin>/);
-  assert.match(xhtml, /font-family: -apple-system/);
+  assert.match(xhtml, /font-family: var\(--font-site\);/);
 });
