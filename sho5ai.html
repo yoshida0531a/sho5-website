@@ -92,6 +92,9 @@
       cursor: pointer;
     }
     .chat-suggestion:disabled { opacity: 0.55; cursor: default; }
+    @media (min-width: 640px) {
+      .chat-suggestion { flex-basis: calc(50% - 4px); }
+    }
     .chat-status {
       min-height: 22px;
       margin: 10px 2px 0;
@@ -166,6 +169,11 @@
       <div id="chat-suggestions" class="chat-suggestions" aria-label="質問例">
         <p class="chat-suggestions-label">example</p>
         <button class="chat-suggestion" type="button" data-question="谷端将伍選手のプロフィールを教えて">谷端将伍選手のプロフィールを教えて</button>
+        <button class="chat-suggestion" type="button" data-question="大学時代はどんな成績だった？">大学時代はどんな成績だった？</button>
+        <button class="chat-suggestion" type="button" data-question="一軍デビューはいつ？">一軍デビューはいつ？</button>
+        <button class="chat-suggestion" type="button" data-question="2026年のファーム成績は？">2026年のファーム成績は？</button>
+        <button class="chat-suggestion" type="button" data-question="Xではどんな話題が多かった？">Xではどんな話題が多かった？</button>
+        <button class="chat-suggestion" type="button" data-question="最近のラジオでは何を話した？">最近のラジオでは何を話した？</button>
       </div>
       <p id="chat-status" class="chat-status" role="status" aria-live="polite"></p>
       <form id="chat-form" class="chat-form">
