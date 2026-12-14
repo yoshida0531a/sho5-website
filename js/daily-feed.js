@@ -25,6 +25,8 @@ export function feedPaths(feed) {
   return {
     archive: key === 'bluesky' ? null : key === 'youtube' ? 'data/youtube-public.json' : 'data/x-public.json',
     index: `${FEED_API}/${key}/index.json`,
+    // X only: index + recent days aggregated by the Worker into one response.
+    bootstrap: key === 'x' ? `${FEED_API}/x/bootstrap.json` : null,
     day: (dateKey) => `${FEED_API}/${key}/${dateKey}.json`,
   };
 }
