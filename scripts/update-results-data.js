@@ -54,11 +54,11 @@ function assertIntegerField(raw, key) {
   }
 }
 
-function assertRateField(raw, key, gamesPlayed) {
+function assertRateField(raw, key) {
   if (!(key in raw)) throw new Error(`ファーム成績に必須列「${key}」がありません`);
   if (RATE_PATTERN.test(raw[key])) return;
-  // 試合数が 0 のときだけ、率の「--」（記録なし）を許す。
-  if (raw[key] === '--' && gamesPlayed === 0) return;
+  // 「-」「--」は記録なし表示。試合数があっても打数0や得点圏打席なしでは起こる。
+  if (raw[key] === '-' || raw[key] === '--') return;
   throw new Error(`ファーム成績の「${key}」が率の形式ではありません: ${raw[key]}`);
 }
 
@@ -97,9 +97,8 @@ export function extractFarmSummary(html) {
   for (const key of ['試合', '打数', '安打', '二塁打', '三塁打', '本塁打', '打点', '四球', '盗塁']) {
     assertIntegerField(raw, key);
   }
-  const gamesPlayed = Number.parseInt(raw['試合'], 10);
   for (const key of ['打率', '出塁率', '得点圏']) {
-    assertRateField(raw, key, gamesPlayed);
+    assertRateField(raw, key);
   }
 
   const longHits = ['二塁打', '三塁打', '本塁打']
@@ -214,3 +213,4 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     process.exitCode = 1;
   });
 }
+
