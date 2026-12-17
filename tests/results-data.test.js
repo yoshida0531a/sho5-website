@@ -49,6 +49,20 @@ test('率が数値でない場合はエラーになる', () => {
   assert.throws(() => extractFarmSummary(page(broken)), /率の形式ではありません/);
 });
 
+test('1試合・打数0で率が記録なし表示でも取り出せる', () => {
+  const early = FARM_TABLE
+    .replace('<td>.250</td><td>10</td><td>40</td><td>36</td><td>9</td>', '<td>-</td><td>1</td><td>1</td><td>0</td><td>0</td>')
+    .replace('<td>.325</td><td>.300</td>', '<td>--</td><td>-</td>');
+  const farm = extractFarmSummary(page(early));
+  assert.equal(farm.display[0].value, '-');
+  assert.equal(farm.display[7].value, '-');
+});
+
+test('得点圏だけ記録なし表示でも取り出せる', () => {
+  const noRisp = FARM_TABLE.replace('<td>.300</td>', '<td>--</td>');
+  assert.equal(extractFarmSummary(page(noRisp)).display[7].value, '--');
+});
+
 test('「試合記録なし」行は試合データとして数えない', () => {
   const empty = `<table id="game_b"><tr><th>日付</th></tr><tr><td colspan="11">試合記録なし</td></tr></table>`;
   assert.deepEqual(extractRecentGames(page(FARM_TABLE, empty)), []);
@@ -82,3 +96,4 @@ test('内容が同じなら fetchedAt と lastUpdated を前回のままにす�
   });
   assert.equal(changed.fetchedAt, next.fetchedAt);
 });
+
