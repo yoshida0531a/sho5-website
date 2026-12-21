@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-21",
   "items": [
     {
       "id": "tanihata-profile",
@@ -675,6 +675,20 @@
       "source_url": "https://sho5.org/results.html"
     },
     {
+      "id": "dynamic-podcast-sho5-weekly-20261221",
+      "title": "Sho5 Fan Site Radio 第7回 ― ハワイからのキャップと、クリスマスのビンゴ（2026年12月21日）",
+      "text": "2026/12/21公開のPodcast概要です。Sho5 Fan Site Radio第7回。谷端将伍選手の練習を伝える報道がなかった週に、星稜中野球部のクリスマス会でビンゴした思い出と、ハワイ優勝旅行先で神宮僚介投手らが選んだキャップのお土産を紹介します。プロテクト名簿の提出完了と返答期限、佐藤輝明選手の壮行会計画、椎葉剛投手の手術、公式映画の公開にも触れます。",
+      "keywords": [
+        "Podcast",
+        "Radio",
+        "Sho5 Fan Site Radio",
+        "最近の出来事",
+        "2026/12/21"
+      ],
+      "source_title": "Sho5 Fan Site Radio",
+      "source_url": "https://sho5.org/podcast/"
+    },
+    {
       "id": "dynamic-podcast-sho5-weekly-20261214",
       "title": "Sho5 Fan Site Radio 第6回 ― 静かな本人の週と、動くチームの編成（2026年12月14日）",
       "text": "2026/12/14公開のPodcast概要です。Sho5 Fan Site Radio第6回。谷端将伍選手個人の報道がなかった静かな週を振り返りつつ、中川圭太選手と小島和哉投手の入団会見、現役ドラフトでの山村崇嘉内野手の獲得と津田淳哉投手の移籍、ファンサイトの新機能、人的補償プロテクト名簿の期限を追います。",
@@ -726,20 +740,6 @@
         "Sho5 Fan Site Radio",
         "最近の出来事",
         "2026/11/23"
-      ],
-      "source_title": "Sho5 Fan Site Radio",
-      "source_url": "https://sho5.org/podcast/"
-    },
-    {
-      "id": "dynamic-podcast-sho5-weekly-20261116",
-      "title": "Sho5 Fan Site Radio 第2回 ― 契約更改と新フォーム、柔らかさを求めた秋（2026年11月16日）",
-      "text": "2026/11/16公開のPodcast概要です。Sho5 Fan Site Radio第2回。秋季キャンプ第4クールに入った谷端将伍選手を追います。11月13日の契約更改は現状維持1200万円（推定）でサイン。球団からの言葉、星稜高の先輩・松井秀喜新巨人監督への「ジャイアンツには勝ちたいです」という闘志、そして矢野謙次新打撃チーフコーチの助言で始まった新フォームへの挑戦を、確認できた情報だけで丁寧に振り返ります。15日の個人報道がなかったことも正直にお伝えし、18日の最終日に向けた注目点をまとめます。",
-      "keywords": [
-        "Podcast",
-        "Radio",
-        "Sho5 Fan Site Radio",
-        "最近の出来事",
-        "2026/11/16"
       ],
       "source_title": "Sho5 Fan Site Radio",
       "source_url": "https://sho5.org/podcast/"
