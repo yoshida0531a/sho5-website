@@ -3,6 +3,7 @@ import test from 'node:test';
 import {
   extractFarmSummary,
   extractRecentGames,
+  fetchSourceHtml,
   reuseTimestampsIfUnchanged,
 } from '../scripts/update-results-data.js';
 
@@ -97,3 +98,17 @@ test('内容が同じなら fetchedAt と lastUpdated を前回のままにす�
   assert.equal(changed.fetchedAt, next.fetchedAt);
 });
 
+
+test('本文読み込みが滞留したらタイムアウトで打ち切る', async () => {
+  const stalledFetch = async (url, options) => ({
+    ok: true,
+    status: 200,
+    text: () => new Promise((_, reject) => {
+      options.signal.addEventListener('abort', () => reject(options.signal.reason), { once: true });
+    }),
+  });
+  await assert.rejects(fetchSourceHtml(stalledFetch, 10), error => {
+    assert.equal(error.name, 'TimeoutError');
+    return true;
+  });
+});
