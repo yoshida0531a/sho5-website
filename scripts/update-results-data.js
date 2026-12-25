@@ -172,15 +172,20 @@ export function reuseTimestampsIfUnchanged(previous, next) {
   return { ...next, fetchedAt: previous.fetchedAt, lastUpdated: previous.lastUpdated };
 }
 
-async function main() {
-  const response = await fetch(SOURCE_URL, {
+export async function fetchSourceHtml(fetchImpl = fetch, timeoutMs = 15000) {
+  const response = await fetchImpl(SOURCE_URL, {
     headers: {
       'user-agent': 'Mozilla/5.0 (compatible; sho5-website-results-updater/1.0)',
     },
+    signal: AbortSignal.timeout(timeoutMs),
   });
   if (!response.ok) throw new Error(`Yahooページの取得に失敗しました: ${response.status}`);
 
-  const html = await response.text();
+  return response.text();
+}
+
+async function main() {
+  const html = await fetchSourceHtml();
   const now = new Date();
   let data = {
     sourceUrl: SOURCE_URL,
