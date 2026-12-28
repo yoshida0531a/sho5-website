@@ -107,8 +107,16 @@ test('本文読み込みが滞留したらタイムアウトで打ち切る', as
       options.signal.addEventListener('abort', () => reject(options.signal.reason), { once: true });
     }),
   });
-  await assert.rejects(fetchSourceHtml(stalledFetch, 10), error => {
-    assert.equal(error.name, 'TimeoutError');
-    return true;
-  });
+  // AbortSignal.timeout のタイマーはイベントループを維持しないため、
+  // Node 22 の CI では Promise 未解決のままプロセスが終了し得る。
+  // タイムアウト発火までイベントループを生かす keepAlive を置く。
+  const keepAlive = setTimeout(() => {}, 1000);
+  try {
+    await assert.rejects(fetchSourceHtml(stalledFetch, 10), error => {
+      assert.equal(error.name, 'TimeoutError');
+      return true;
+    });
+  } finally {
+    clearTimeout(keepAlive);
+  }
 });

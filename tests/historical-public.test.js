@@ -254,7 +254,7 @@ test('the filtered public posts keep the original front and source order', () =>
   assert.equal(judgeTweet(rejected.text).verdict, 'reject');
   assert.equal(publicIds.includes(statusId(rejected.tweetUrl)), false);
 
-  assert.equal(videos.length > 472, true);
+  assert.equal(videos.length > status.youtube.historyCount, true);
   assert.equal(new Set(videos.map((video) => video.url)).size, videos.length);
   assert.equal(YOUTUBE_EXCLUDED_URLS.length, 180);
   assert.equal(new Set(YOUTUBE_EXCLUDED_URLS).size, YOUTUBE_EXCLUDED_URLS.length);
