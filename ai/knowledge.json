@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-29",
   "items": [
     {
       "id": "tanihata-profile",
@@ -675,6 +675,20 @@
       "source_url": "https://sho5.org/results.html"
     },
     {
+      "id": "dynamic-podcast-sho5-weekly-20261228",
+      "title": "Sho5 Fan Site Radio 第8回 ― 予想に揺れる年末と、まいど！の新助っ人（2026年12月28日）",
+      "text": "2026/12/28公開のPodcast概要です。Sho5 Fan Site Radio第8回。谷端将伍選手本人の報道がなかった年末の週に、人的補償プロテクト予想で名前が挙がったことと、返答が年明けになることを追います。新外国人のウォルナー選手とウィズダム選手の加入、中野拓夢選手の5年契約、立石選手の母校合同練習、甲子園年間予約席の新規募集見送りにも触れます。",
+      "keywords": [
+        "Podcast",
+        "Radio",
+        "Sho5 Fan Site Radio",
+        "最近の出来事",
+        "2026/12/28"
+      ],
+      "source_title": "Sho5 Fan Site Radio",
+      "source_url": "https://sho5.org/podcast/"
+    },
+    {
       "id": "dynamic-podcast-sho5-weekly-20261221",
       "title": "Sho5 Fan Site Radio 第7回 ― ハワイからのキャップと、クリスマスのビンゴ（2026年12月21日）",
       "text": "2026/12/21公開のPodcast概要です。Sho5 Fan Site Radio第7回。谷端将伍選手の練習を伝える報道がなかった週に、星稜中野球部のクリスマス会でビンゴした思い出と、ハワイ優勝旅行先で神宮僚介投手らが選んだキャップのお土産を紹介します。プロテクト名簿の提出完了と返答期限、佐藤輝明選手の壮行会計画、椎葉剛投手の手術、公式映画の公開にも触れます。",
@@ -726,20 +740,6 @@
         "Sho5 Fan Site Radio",
         "最近の出来事",
         "2026/11/30"
-      ],
-      "source_title": "Sho5 Fan Site Radio",
-      "source_url": "https://sho5.org/podcast/"
-    },
-    {
-      "id": "dynamic-podcast-sho5-weekly-20261123",
-      "title": "Sho5 Fan Site Radio 第3回 ― 秋季キャンプ完走と虎テレインタビュー（2026年11月23日）",
-      "text": "2026/11/23公開のPodcast概要です。Sho5 Fan Site Radio第3回。秋季キャンプ最終週の谷端将伍選手を追います。11月18日のキャンプ完走、藤川監督からの助言、虎テレのインタビュー動画公開、そして静かなオフの始まりを、確認できた情報だけで振り返ります。19日から22日は谷端選手個人の報道がなかったことも正直にお伝えします。",
-      "keywords": [
-        "Podcast",
-        "Radio",
-        "Sho5 Fan Site Radio",
-        "最近の出来事",
-        "2026/11/23"
       ],
       "source_title": "Sho5 Fan Site Radio",
       "source_url": "https://sho5.org/podcast/"
