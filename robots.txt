@@ -12,6 +12,8 @@ Disallow: /index.html
 
 # データファイルのクロールを制限
 Disallow: /*.json$
+# OGP画像だけはリンクプレビュー取得のため許可（/assets/ 全体は禁止のまま）
+Allow: /assets/images/slides/top_pc1-1600.webp
 Disallow: /assets/
 Disallow: /*.backup$
 
