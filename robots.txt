@@ -1,3 +1,7 @@
+# LinkedIn link preview (LinkedInBot) must be able to fetch the page and og:image.
+User-agent: LinkedInBot
+Allow: /
+
 User-agent: *
 Allow: /
 
